@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>St John 急救證書 · 模擬筆試（30題）</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1a2332;
+      --muted: #5b6b7c;
+      --border: #d8e0ea;
+      --primary: #0b6e4f;
+      --primary-dark: #08553c;
+      --accent: #1d4ed8;
+      --ok: #15803d;
+      --bad: #b91c1c;
+      --warn: #b45309;
+      --soft: #eef6f2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      background:
+        radial-gradient(900px 400px at 10% -10%, #d9f3e8 0%, transparent 50%),
+        radial-gradient(700px 300px at 100% 0%, #dbeafe 0%, transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 28px 16px 60px;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 22px 18px;
+      box-shadow: 0 8px 24px rgba(15, 40, 30, 0.06);
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    header .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--soft);
+      color: var(--primary);
+      border: 1px solid #c6e6d7;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      font-weight: 650;
+    }
+
+    .chip.blue {
+      background: #eff6ff;
+      color: var(--accent);
+      border-color: #bfdbfe;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #e8eef5;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+
+    .progress-bar > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0b6e4f, #22a06b);
+      transition: width 0.25s ease;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .toolbar .left {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      font-weight: 650;
+      font-size: 0.92rem;
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.12s background, 0.12s border-color, 0.08s transform;
+    }
+
+    button:hover { background: #f8fafc; border-color: #b8c5d4; }
+    button:active { transform: scale(0.98); }
+
+    button.primary {
+      background: var(--primary);
+      border-color: var(--primary-dark);
+      color: #fff;
+    }
+
+    button.primary:hover { background: #0d7d5a; }
+
+    button.ghost {
+      background: transparent;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 16px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(20, 35, 50, 0.03);
+    }
+
+    .q-card.correct {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .q-card.wrong {
+      border-color: #fca5a5;
+      background: #fef2f2;
+    }
+
+    .q-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 750;
+      color: var(--primary);
+      background: var(--soft);
+      border-radius: 6px;
+      padding: 2px 8px;
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      font-weight: 650;
+      margin-bottom: 12px;
+    }
+
+    .q-topic {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .opt {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      background: #fff;
+      transition: 0.12s border-color, 0.12s background;
+    }
+
+    .opt:hover { border-color: #9ecfba; background: #f7fcf9; }
+
+    .opt input {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .opt span { flex: 1; }
+
+    .opt.selected {
+      border-color: var(--primary);
+      background: #eefaf4;
+    }
+
+    .opt.reveal-correct {
+      border-color: var(--ok);
+      background: #dcfce7;
+    }
+
+    .opt.reveal-wrong {
+      border-color: var(--bad);
+      background: #fee2e2;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .feedback strong.ok { color: var(--ok); }
+    .feedback strong.bad { color: var(--bad); }
+
+    .result {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 16px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(15, 40, 30, 0.06);
+    }
+
+    .result.show { display: block; }
+
+    .result .score {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 6px 0;
+    }
+
+    .result .score.pass { color: var(--ok); }
+    .result .score.fail { color: var(--bad); }
+
+    .result .verdict {
+      font-size: 1.15rem;
+      font-weight: 750;
+      margin-bottom: 8px;
+    }
+
+    .result .detail {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .submit-row {
+      position: sticky;
+      bottom: 12px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      margin-top: 8px;
+      z-index: 5;
+    }
+
+    .footnote {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .footnote a { color: var(--primary); }
+
+    #quiz:empty::before {
+      content: "載入中…";
+      color: var(--muted);
+    }
+
+
+    .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .toggle-row label.switch-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 650;
+      color: var(--text);
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .toggle-row .hint {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #cbd5e1;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      left: 3px;
+      top: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .switch input:checked + .slider {
+      background: var(--primary);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    .tag-core, .tag-extra {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 750;
+      padding: 1px 6px;
+      border-radius: 4px;
+      vertical-align: middle;
+    }
+
+    .tag-core {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .tag-extra {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .chip.warn {
+      background: #fffbeb;
+      color: var(--warn);
+      border-color: #fde68a;
+    }
+
+    button, .opt {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .opt {
+      min-height: 44px;
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 12px 10px 100px;
+      }
+
+      header {
+        padding: 14px 14px 12px;
+        border-radius: 12px;
+      }
+
+      header h1 {
+        font-size: 1.15rem;
+        line-height: 1.3;
+      }
+
+      header p {
+        font-size: 0.84rem;
+      }
+
+      .chip {
+        font-size: 0.72rem;
+        padding: 4px 9px;
+      }
+
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .toolbar .left {
+        font-size: 0.84rem;
+      }
+
+      .toolbar button {
+        width: 100%;
+      }
+
+      .q-card {
+        padding: 12px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+      }
+
+      .q-text {
+        font-size: 0.95rem;
+      }
+
+      .opt {
+        padding: 12px;
+        font-size: 0.9rem;
+      }
+
+      .result .score {
+        font-size: 2.1rem;
+      }
+
+      .result-actions {
+        flex-direction: column;
+      }
+
+      .result-actions button {
+        width: 100%;
+      }
+
+      .submit-row {
+        bottom: 0;
+        left: 0;
+        right: 0;
+        margin: 0;
+        border-radius: 14px 14px 0 0;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+        gap: 8px;
+      }
+
+      .submit-row button {
+        flex: 1;
+        padding: 12px 10px;
+        font-size: 0.9rem;
+      }
+
+      .toggle-row {
+        padding: 10px 12px;
+      }
+
+      .footnote {
+        font-size: 0.72rem;
+        padding: 0 4px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      header h1 { font-size: 1.05rem; }
+      .opt span { font-size: 0.86rem; }
+    }
+
+    @media (min-width: 641px) {
+      .submit-row button.primary {
+        min-width: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>St John 急救證書 · 模擬筆試</h1>
+      <p>
+        根據
+        <a href="https://helenmilk.com/first-aid/st-john-%E6%80%A5%E6%95%91%E8%AD%89%E6%9B%B8%E8%80%83%E8%A9%A6%E6%BA%AB%E7%BF%92%E8%A6%81%E9%BB%9E/" target="_blank" rel="noopener">helenmilk 溫習要點</a>
+        （聖約翰救護機構急症手冊第四版相關重點）整理。
+        每次隨機抽出 <strong>30 題</strong>，四選一；題目與選項次序均會打亂。可用下方開關決定是否納入<strong>範圍外</strong>延伸題。
+      </p>
+      <div class="meta">
+        <span class="chip">30 題 / 卷</span>
+        <span class="chip blue">合格參考：18/30（60%）</span>
+        <span class="chip" id="answeredChip">已作答 0/30</span>
+        <span class="chip warn" id="bankChip">題庫 —</span>
+      </div>
+      <div class="toggle-row">
+        <label class="switch-label" for="toggleExtra">
+          <span class="switch">
+            <input type="checkbox" id="toggleExtra" />
+            <span class="slider"></span>
+          </span>
+          <span>
+            範圍外問題
+            <span class="hint">關閉：只用溫習頁核心約 99 題 · 開啟：核心 + 約 300 題延伸（共約 399 題）</span>
+          </span>
+        </label>
+      </div>
+      <div class="progress-bar" aria-hidden="true"><span id="progressFill"></span></div>
+    </header>
+
+    <div class="result" id="resultBox">
+      <div class="verdict" id="verdict">—</div>
+      <div class="score" id="scoreNum">0/30</div>
+      <div class="detail" id="scoreDetail"></div>
+      <div class="result-actions">
+        <button class="primary" type="button" id="btnRetry">再做一卷（重新隨機）</button>
+        <button class="ghost" type="button" id="btnReview">查看答題詳情</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="left" id="statusText">請選擇每題答案，完成後提交。</div>
+      <button class="ghost" type="button" id="btnNew">換一組題目</button>
+    </div>
+
+    <div id="quiz"></div>
+
+    <div class="submit-row" id="submitRow">
+      <button class="primary" type="button" id="btnSubmit">提交答案</button>
+      <button class="ghost" type="button" id="btnClear">清除選擇</button>
+    </div>
+
+    <p class="footnote">
+      本頁為練習用途，非官方試題。資料來源：
+      <a href="https://helenmilk.com/first-aid/st-john-%E6%80%A5%E6%95%91%E8%AD%89%E6%9B%B8%E8%80%83%E8%A9%A6%E6%BA%AB%E7%BF%92%E8%A6%81%E9%BB%9E/" target="_blank" rel="noopener">helenmilk.com 溫習要點</a>。
+      正式考試內容以 St John 最新教材及考官要求為準。
+    </p>
+  </div>
+
+  <script>
+    /**
+     * Question bank from helenmilk St John notes.
+     * Wrong options = plausible confusions (nearby facts, similar procedures, close numbers).
+     */
+    const CORE_BANK = [
+      // 第1課
+      {
+        scope: "core",
+        topic: "第1課 什麼是急救",
+        q: "急救的定義是？",
+        correct: "對傷病者的初步援助及護理",
+        wrongs: [
+          "由醫生在醫院內進行的完整診斷與治療",
+          "僅限使用處方藥物處理傷病情況",
+          "對傷病者作出長期復康及物理治療計劃",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第1課 什麼是急救",
+        q: "急救的目的不包括下列哪一項？",
+        correct: "診斷病因並開處方藥物",
+        wrongs: ["保存生命", "防止傷勢或病情惡化", "促進復原"],
+      },
+      {
+        scope: "core",
+        topic: "第1課 什麼是急救",
+        q: "處理危急事件時，第一步應先？",
+        correct: "評估現場環境是否安全",
+        wrongs: [
+          "立即替最嚴重傷病者開始心肺復甦法",
+          "先將所有傷病者分類再評估環境",
+          "先收集病歷資料才處理現場危險",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第1課 什麼是急救",
+        q: "將傷病者分類時，主要依據包括？",
+        correct: "病歷、病徵、病狀和清醒程度（反應）",
+        wrongs: [
+          "傷病者年齡、性別及職業",
+          "現場傷病人數及旁觀者意見",
+          "傷病者能否自行步行離開",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第1課 什麼是急救",
+        q: "對不省人事的傷病者，優先處理應包括？",
+        correct: "暢通氣道，並視情況置於復原臥式",
+        wrongs: [
+          "先詳細檢查四肢有否骨折再處理氣道",
+          "先量度體溫及脈搏才暢通氣道",
+          "先抬高雙腳以改善腦部血液供應",
+        ],
+      },
+
+      // 第2課
+      {
+        scope: "core",
+        topic: "第2課 急救基本原則",
+        q: "人事不省傷病者暢通氣道常用方法是？",
+        correct: "按額托顎法",
+        wrongs: [
+          "腹部擠壓法（海姆立克法）",
+          "先把頭盡量前屈使下巴貼近胸口",
+          "只用枕頭墊高頭部而不打開氣道",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第2課 急救基本原則",
+        q: "報告事發位置的有效方法之一是？",
+        correct: "利用標距柱上的編號",
+        wrongs: [
+          "只報最近港鐵站名稱而不提具體位置",
+          "只報報案人電話號碼而不說明地點",
+          "只描述現場天氣及人流情況",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第2課 急救基本原則",
+        q: "耳或鼻流出血液或清澈液體，可能提示？",
+        correct: "顱底骨骨折",
+        wrongs: [
+          "鼻骨單純骨折而無其他顱骨損傷",
+          "中耳炎或鼻竇炎",
+          "高血壓引起的普通流鼻血",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第2課 急救基本原則",
+        q: "成人正常呼吸速率約為每分鐘？",
+        correct: "12–20 次",
+        wrongs: ["8–12 次", "20–30 次", "30–40 次"],
+      },
+      {
+        scope: "core",
+        topic: "第2課 急救基本原則",
+        q: "嬰兒正常呼吸速率約為每分鐘？",
+        correct: "30–60 次",
+        wrongs: ["12–20 次", "20–30 次", "60–80 次"],
+      },
+      {
+        scope: "core",
+        topic: "第2課 急救基本原則",
+        q: "成人正常脈搏約為每分鐘？",
+        correct: "60–80 次",
+        wrongs: ["40–50 次", "80–100 次", "100–120 次"],
+      },
+      {
+        scope: "core",
+        topic: "第2課 急救基本原則",
+        q: "正常體溫約為？",
+        correct: "37°C",
+        wrongs: ["35°C", "36°C", "37.5°C"],
+      },
+      {
+        scope: "core",
+        topic: "第2課 急救基本原則",
+        q: "體溫高於 37.5°C 可視為？",
+        correct: "發熱",
+        wrongs: ["體溫過低", "正常體溫範圍內", "熱衰竭的唯一診斷依據"],
+      },
+      {
+        scope: "core",
+        topic: "第2課 急救基本原則",
+        q: "體溫低於 35°C 可視為？",
+        correct: "體溫過低",
+        wrongs: ["發熱", "中暑", "熱衰竭"],
+      },
+      {
+        scope: "core",
+        topic: "第2課 急救基本原則",
+        q: "「病狀」是指？",
+        correct: "傷病者自己感覺到、需詢問才得知的不適",
+        wrongs: [
+          "急救員可直接觀察到的外在表現",
+          "傷病者過往病歷及手術紀錄",
+          "現場環境危險因素的描述",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第2課 急救基本原則",
+        q: "「病徵」是指？",
+        correct: "傷病者表現出來、可觀察到的現象",
+        wrongs: [
+          "只有傷病者自己感覺到的痛楚或不適",
+          "傷病者家屬轉述的主觀感覺",
+          "傷病者服用藥物的名稱清單",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第2課 急救基本原則",
+        q: "關於急救員與藥物，下列何者正確？",
+        correct: "不應自行給藥，但可協助傷病者服用其個人藥物（須針對當時徵狀）",
+        wrongs: [
+          "急救員可按自己判斷給予任何非處方止痛藥",
+          "急救員絕對不可協助傷病者服用任何藥物",
+          "只要傷病者要求，即可分享急救員本人的處方藥",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第2課 急救基本原則",
+        q: "施行人工呼吸時，可用什麼減少直接接觸？",
+        correct: "口面防護膜／面罩",
+        wrongs: [
+          "普通紗布完全覆蓋口鼻並壓緊",
+          "清潔手帕摺疊後堵塞傷者口部",
+          "只用手套接觸面部而不用防護膜",
+        ],
+      },
+
+      // 第3課 CPR
+      {
+        scope: "core",
+        topic: "第3課 心肺復甦法",
+        q: "檢查成人及兒童脈搏應按哪一動脈？",
+        correct: "頸動脈",
+        wrongs: ["橈動脈（手腕）作為首選", "肱動脈（上臂）作為首選", "股動脈作為首選"],
+      },
+      {
+        scope: "core",
+        topic: "第3課 心肺復甦法",
+        q: "檢查嬰兒脈搏應按哪一動脈？",
+        correct: "肱動脈（上臂中央內側）",
+        wrongs: ["頸動脈", "橈動脈（手腕）", "足背動脈"],
+      },
+      {
+        scope: "core",
+        topic: "第3課 心肺復甦法",
+        q: "一位急救員為成人／兒童／嬰兒做 CPR 的按壓與吹氣比率是？",
+        correct: "30:2",
+        wrongs: ["15:2", "30:1", "15:1"],
+      },
+      {
+        scope: "core",
+        topic: "第3課 心肺復甦法",
+        q: "兩位急救員替兒童或嬰兒做 CPR 的比率是？",
+        correct: "15:2",
+        wrongs: ["30:2", "15:1", "5:1"],
+      },
+      {
+        scope: "core",
+        topic: "第3課 心肺復甦法",
+        q: "壓胸速率應約為每分鐘？",
+        correct: "100–120 次",
+        wrongs: ["60–80 次", "80–100 次", "120–150 次"],
+      },
+      {
+        scope: "core",
+        topic: "第3課 心肺復甦法",
+        q: "成人壓胸深度約為？",
+        correct: "5–6 cm",
+        wrongs: ["約 4 cm", "約 5 cm（上限不可超過 5 cm）", "約 7–8 cm"],
+      },
+      {
+        scope: "core",
+        topic: "第3課 心肺復甦法",
+        q: "嬰兒壓胸深度約為？",
+        correct: "約 4 cm（兩指於乳頭之間）",
+        wrongs: ["約 5–6 cm（與成人相同）", "約 5 cm（單掌根按壓）", "約 2–3 cm"],
+      },
+      {
+        scope: "core",
+        topic: "第3課 心肺復甦法",
+        q: "按年齡定義，嬰兒一般指？",
+        correct: "未足 1 歲",
+        wrongs: ["1–8 歲", "未足 2 歲", "1 歲以下及初學行的幼兒一律當兒童"],
+      },
+      {
+        scope: "core",
+        topic: "第3課 心肺復甦法",
+        q: "兒童及嬰兒脈搏低於每分鐘多少次，並有血液循環不足徵象時，須施行壓胸？",
+        correct: "60 次",
+        wrongs: ["40 次", "80 次", "100 次"],
+      },
+      {
+        scope: "core",
+        topic: "第3課 心肺復甦法",
+        q: "呼出的氣體仍約含多少氧氣，可用於人工呼吸？",
+        correct: "約 16%",
+        wrongs: ["約 21%（與吸入空氣相同）", "約 12%", "約 5%"],
+      },
+      {
+        scope: "core",
+        topic: "第3課 心肺復甦法",
+        q: "口對口人工呼吸每次吹氣時長約？",
+        correct: "一秒，直至胸部升起",
+        wrongs: ["兩秒，直至腹部明顯脹起", "半秒即可，無需理會胸部", "連續吹氣五秒一次"],
+      },
+      {
+        scope: "core",
+        topic: "第3課 心肺復甦法",
+        q: "傷病者無呼吸但仍有脈搏時，應？",
+        correct: "只施行人工呼吸",
+        wrongs: [
+          "按 30:2 進行完整心肺復甦法",
+          "只做壓胸，無需吹氣",
+          "先使用 AED 再決定是否人工呼吸",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第3課 心肺復甦法",
+        q: "檢查呼吸與脈搏之前，應先？",
+        correct: "暢通氣道",
+        wrongs: [
+          "先完成全身傷勢檢查",
+          "先量體溫確認有否發熱",
+          "先將傷病者置於復原臥式再檢查",
+        ],
+      },
+
+      // 第4課
+      {
+        scope: "core",
+        topic: "第4課 呼吸系統及缺氧",
+        q: "腦部缺氧超過約多久，腦細胞可能開始損壞？",
+        correct: "四分鐘",
+        wrongs: ["一分鐘", "十分鐘", "三十分鐘"],
+      },
+      {
+        scope: "core",
+        topic: "第4課 呼吸系統及缺氧",
+        q: "缺氧常見病徵包括？",
+        correct: "呼吸急促困難、皮膚／指甲／嘴唇發紺",
+        wrongs: [
+          "呼吸緩慢而深、皮膚潮紅發熱",
+          "脈搏有力而緩慢、面色紅潤",
+          "只有頭痛而無呼吸或膚色改變",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第4課 呼吸系統及缺氧",
+        q: "呼吸速率通常不會因下列哪一項而改變？",
+        correct: "疲倦",
+        wrongs: ["運動", "緊張", "痛苦及疾病"],
+      },
+      {
+        scope: "core",
+        topic: "第4課 呼吸系統及缺氧",
+        q: "成人哽塞施行腹部擠壓法時，拳頭位置應？",
+        correct: "肚臍上方約一手掌、遠離胸骨尖，向內及向上擠壓",
+        wrongs: [
+          "直接壓在胸骨下半部（如壓胸位置）",
+          "肚臍正下方，垂直向內擠壓",
+          "胸骨尖位置，向下方擠壓",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第4課 呼吸系統及缺氧",
+        q: "嬰兒哽塞拍背法要點是？",
+        correct: "頭部向下低於軀幹，於兩肩胛骨間拍擊 5 次",
+        wrongs: [
+          "頭部高於軀幹仰卧，拍擊胸口 5 次",
+          "直立抱着嬰兒，於背部任意位置拍擊 10 次",
+          "頭部向下，於腰部兩側拍擊 5 次",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第4課 呼吸系統及缺氧",
+        q: "檢查口腔時，何時才以手指清除異物？",
+        correct: "只有清楚見到口腔內有異物時",
+        wrongs: [
+          "每次心肺復甦前都應盲目掃挖口腔",
+          "懷疑哽塞時一律用手指深入喉嚨清除",
+          "任何人事不省者都應先用手指清理口腔",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第4課 呼吸系統及缺氧",
+        q: "遇溺者人事不省且無呼吸，即使未上岸也可先？",
+        correct: "在水中施行口對口／口對鼻人工呼吸，先吹氣五次",
+        wrongs: [
+          "必須完全拖上岸後才可開始任何急救",
+          "在水中先做 30 次壓胸再吹氣",
+          "在水中只檢查脈搏，不上岸不做人工呼吸",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第4課 呼吸系統及缺氧",
+        q: "急救員單獨一人處理遇溺者時，應？",
+        correct: "先施行約兩分鐘心肺復甦法，才尋求救援",
+        wrongs: [
+          "先立即離開現場召喚救援，稍後才回來做 CPR",
+          "先做約 30 秒 CPR 便足夠，然後長時間離開求援",
+          "持續 CPR 直至救護到達，中途絕不可離開求援",
+        ],
+      },
+
+      // 第5課
+      {
+        scope: "core",
+        topic: "第5課 血液循環失調",
+        q: "成年人血量約為？",
+        correct: "5–6 公升",
+        wrongs: ["3–4 公升", "7–8 公升", "約 10 公升"],
+      },
+      {
+        scope: "core",
+        topic: "第5課 血液循環失調",
+        q: "血液中血漿約佔？",
+        correct: "55%",
+        wrongs: ["45%", "65%", "75%"],
+      },
+      {
+        scope: "core",
+        topic: "第5課 血液循環失調",
+        q: "失血量達多少以上，血壓會下降？",
+        correct: "約 30% 以上",
+        wrongs: ["約 10% 以上", "約 15% 以上", "約 50% 以上"],
+      },
+      {
+        scope: "core",
+        topic: "第5課 血液循環失調",
+        q: "大量失血可造成哪一類休克？",
+        correct: "低血容量休克",
+        wrongs: ["心源性休克", "過敏性休克", "神經源性休克"],
+      },
+      {
+        scope: "core",
+        topic: "第5課 血液循環失調",
+        q: "處理過敏性休克，若傷病者帶有腎上腺素，應？",
+        correct: "立即協助傷病者自行注射",
+        wrongs: [
+          "先觀察 10 分鐘，病情惡化才注射",
+          "先給予抗組織胺口服藥，無效才注射",
+          "只可在醫院由醫生注射，現場不可協助",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第5課 血液循環失調",
+        q: "昏厥的成因是？",
+        correct: "腦部血液供應突然減少而引致短暫人事不省",
+        wrongs: [
+          "腦部血管破裂導致持續昏迷",
+          "血糖急升引起的短暫意識改變",
+          "心臟完全停止跳動引致的猝死",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第5課 血液循環失調",
+        q: "冠心病傷病者處理，應先？",
+        correct: "讓傷病者坐下休息，穩定情緒",
+        wrongs: [
+          "讓傷病者平臥並抬高雙腳",
+          "鼓勵傷病者緩慢步行以改善循環",
+          "立即開始心肺復甦法，即使仍有呼吸脈搏",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第5課 血液循環失調",
+        q: "協助服用脷底丸後，若約五分鐘病況持續，應？",
+        correct: "可再協助用藥（按指引／情況）",
+        wrongs: [
+          "不可再次用藥，只可等待救護",
+          "立即改為口服阿士匹靈並停止脷底丸",
+          "加倍劑量一次過服用兩次分量",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第5課 血液循環失調",
+        q: "心臟病發常見原因是？",
+        correct: "冠狀動脈栓塞",
+        wrongs: ["肺動脈栓塞", "腦動脈栓塞", "主動脈夾層為最常見原因"],
+      },
+      {
+        scope: "core",
+        topic: "第5課 血液循環失調",
+        q: "急性心臟衰竭咳嗽時，痰中有時可見？",
+        correct: "粉紅色泡沫",
+        wrongs: ["鮮紅色血塊而無泡沫", "黃綠色濃痰", "黑色煤灰樣痰"],
+      },
+
+      // 第6課
+      {
+        scope: "core",
+        topic: "第6課 創傷與出血",
+        q: "裂傷的傷口外觀多為？",
+        correct: "不規則形狀",
+        wrongs: ["邊緣整齊如刀切", "細小而呈圓點狀", "呈對稱直線狀"],
+      },
+      {
+        scope: "core",
+        topic: "第6課 創傷與出血",
+        q: "子彈若穿出體外，出口傷口通常？",
+        correct: "較大及不規則",
+        wrongs: [
+          "較入口細小而整齊",
+          "與入口大小形狀完全相同",
+          "一定比入口細小但較不規則",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第6課 創傷與出血",
+        q: "控制外出血的主要方法是？",
+        correct: "直接壓法",
+        wrongs: [
+          "先用止血帶，再考慮傷處加壓",
+          "抬高傷肢即可，無需直接加壓",
+          "間接壓法按壓遠端動脈為首選",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第6課 創傷與出血",
+        q: "敷料後出血仍持續，應？",
+        correct: "再向上加敷料並包紮，不要除去最初的敷料",
+        wrongs: [
+          "除去濕透的敷料，換上全新乾敷料",
+          "拆開所有包紮，改用止血帶",
+          "減少壓力，讓傷口自然凝血",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第6課 創傷與出血",
+        q: "動脈血的顏色一般較？",
+        correct: "鮮紅（含氧較高）",
+        wrongs: ["暗紅（含氧較低）", "紫藍色", "淡粉紅近乎無色"],
+      },
+      {
+        scope: "core",
+        topic: "第6課 創傷與出血",
+        q: "靜脈血的顏色一般較？",
+        correct: "暗紅（含氧較低）",
+        wrongs: ["鮮紅（含氧較高）", "鮮紅色並呈脈動噴出", "完全呈紫紺色"],
+      },
+      {
+        scope: "core",
+        topic: "第6課 創傷與出血",
+        q: "腹部創傷處理，傷病者宜？",
+        correct: "平臥並屈起雙膝，以放鬆腹部肌肉",
+        wrongs: [
+          "半坐臥，雙腿伸直",
+          "側臥復原臥式，雙腿伸直",
+          "坐直並向前彎腰按壓腹部",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第6課 創傷與出血",
+        q: "肌肉長時間（超過約 15 分鐘）受壓，可致？",
+        correct: "急性腎衰竭（擠壓綜合症相關）",
+        wrongs: [
+          "急性肝衰竭為主要後果",
+          "主要只造成局部皮膚壞死，無全身影響",
+          "主要引起急性呼吸衰竭",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第6課 創傷與出血",
+        q: "處理動物咬傷前，急救員應先？",
+        correct: "確保自身安全",
+        wrongs: [
+          "先替傷者徹底清洗傷口",
+          "先捕捉或制服有關動物",
+          "先詳細詢問傷者過敏史",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第6課 創傷與出血",
+        q: "昆蟲螫傷一般應用什麼沖洗？",
+        correct: "清水及皂液",
+        wrongs: [
+          "酒精或雙氧水為首選",
+          "只用生理鹽水，不可用皂液",
+          "用溫熱濃茶濕敷",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第6課 創傷與出血",
+        q: "嘴部被昆蟲螫傷，可用什麼幫助預防腫脹？",
+        correct: "吸吮冰塊或喝小口冷水（冷敷）",
+        wrongs: [
+          "含服溫熱鹽水反覆漱口",
+          "立即用熱敷促進血液循環",
+          "塗抹牙膏於口腔內患處",
+        ],
+      },
+
+      // 第7課
+      {
+        scope: "core",
+        topic: "第7課 燒傷及燙傷",
+        q: "深層燒傷皮膚可呈？",
+        correct: "蒼白蠟色",
+        wrongs: ["明顯發紅並劇烈疼痛", "只有水泡而無顏色改變", "呈焦黑色且一定劇痛"],
+      },
+      {
+        scope: "core",
+        topic: "第7課 燒傷及燙傷",
+        q: "燒傷或燙傷應立即？",
+        correct: "用大量清水冷卻受傷部位 10 分鐘以上",
+        wrongs: [
+          "用冰直接敷在傷口上 10 分鐘",
+          "塗抹牛油或燒傷膏後再沖水",
+          "先刺破水泡再以清水沖洗 5 分鐘",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第7課 燒傷及燙傷",
+        q: "黏在燒傷傷口上的衣物應？",
+        correct: "不可剝除，以免加深傷害",
+        wrongs: [
+          "盡快小心剝除，以免污染傷口",
+          "用剪刀連同皮膚一併剪去",
+          "先浸水軟化後必須完全除去",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第7課 燒傷及燙傷",
+        q: "遠離高壓電電源應至少約？",
+        correct: "二十米",
+        wrongs: ["五米", "十米", "五十米"],
+      },
+      {
+        scope: "core",
+        topic: "第7課 燒傷及燙傷",
+        q: "處理觸電昏迷傷者，應先？",
+        correct: "切斷電源，將傷者安全拖離電器",
+        wrongs: [
+          "先檢查呼吸脈搏，再處理電源",
+          "先開始 CPR，同時由他人斷電",
+          "先用水淋濕傷者以降低電流",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第7課 燒傷及燙傷",
+        q: "化學品燒傷應用大量清水沖洗多久以上？",
+        correct: "20 分鐘以上",
+        wrongs: ["5 分鐘以上", "10 分鐘以上", "15 分鐘以上"],
+      },
+      {
+        scope: "core",
+        topic: "第7課 燒傷及燙傷",
+        q: "撲滅傷者身上火焰可用？",
+        correct: "滅火氈蓋着再滾動以撲滅火焰",
+        wrongs: [
+          "先讓傷者站立，用滅火筒對準面部噴射",
+          "用水桶從上而下猛力潑水即可，無需遮蓋",
+          "先除去所有衣物再拍打火焰",
+        ],
+      },
+
+      // 第8課
+      {
+        scope: "core",
+        topic: "第8課 人事不省",
+        q: "人事不省者仰卧時，舌頭後墮可能導致？",
+        correct: "氣道受阻",
+        wrongs: ["頸椎必然骨折", "立即出現腦受壓", "主要只會引起鼻塞而非呼吸困難"],
+      },
+      {
+        scope: "core",
+        topic: "第8課 人事不省",
+        q: "腦受壓的徵狀之一是？",
+        correct: "雙眼瞳孔大小可能不一",
+        wrongs: [
+          "雙眼瞳孔一定同時縮細",
+          "雙眼瞳孔一定同時放大",
+          "瞳孔對光反應完全正常且對稱",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第8課 人事不省",
+        q: "腦癎發作時，急救重點是？",
+        correct: "保護傷病者免再受傷害",
+        wrongs: [
+          "強行按住四肢制止抽搐",
+          "塞硬物入其口中防止咬舌",
+          "立即餵食或灌水防止低血糖",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第8課 人事不省",
+        q: "大發作性腦癎的典型描述，下列何者較正確？",
+        correct: "可有痙攣、四肢僵硬、抽搐，但不會以瞳孔大小不一為特徵",
+        wrongs: [
+          "必然出現雙眼瞳孔大小不一",
+          "只會意識模糊，不會有肢體抽搐",
+          "發作時一定有高燒及頸部僵硬",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第8課 人事不省",
+        q: "中風成因包括？",
+        correct: "腦部血管栓塞或破裂",
+        wrongs: [
+          "只限於腦部血管栓塞，不包括破裂",
+          "只限於腦部血管破裂，不包括栓塞",
+          "主要為頸部肌肉扭傷壓迫神經",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第8課 人事不省",
+        q: "治療中風的關鍵時段約為首？",
+        correct: "三小時",
+        wrongs: ["一小時", "六小時", "二十四小時"],
+      },
+      {
+        scope: "core",
+        topic: "第8課 人事不省",
+        q: "血糖過低時，面色常呈？",
+        correct: "蒼白",
+        wrongs: ["潮紅", "發紺", "黃疸色"],
+      },
+
+      // 第9–11課
+      {
+        scope: "core",
+        topic: "第9課 體溫失調",
+        q: "熱衰竭常見徵狀包括？",
+        correct: "脈搏快而弱、呼吸淺速、皮膚濕冷、面色蒼白",
+        wrongs: [
+          "皮膚乾熱無汗、面色潮紅（較似中暑表現）",
+          "脈搏緩慢有力、皮膚濕冷",
+          "體溫明顯過低、寒顫明顯",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第9課 體溫失調",
+        q: "中暑的成因是？",
+        correct: "體內恒溫機能失效",
+        wrongs: [
+          "體內水分及鹽分大量流失為主因（較似熱衰竭）",
+          "單純環境寒冷導致體溫調節失常",
+          "細菌感染引起的高熱為唯一原因",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第10課 中毒",
+        q: "皮膚吸收毒物應以清水沖洗約？",
+        correct: "20 分鐘",
+        wrongs: ["5 分鐘", "10 分鐘", "15 分鐘"],
+      },
+      {
+        scope: "core",
+        topic: "第10課 中毒",
+        q: "中毒昏迷（如酒精中毒）患者應置於？",
+        correct: "復原臥式",
+        wrongs: [
+          "仰卧並墊高頭部",
+          "仰卧並抬高雙腳",
+          "坐臥並保持頭部前傾",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第11課 異物",
+        q: "異物插入眼內時，應？",
+        correct: "絕對不可嘗試取出",
+        wrongs: [
+          "用清潔棉枝小心挑出",
+          "用大量清水沖出後再取出殘留物",
+          "輕輕按壓眼瞼協助異物排出",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第11課 異物",
+        q: "腐蝕性液體入眼，沖洗時間應至少約？",
+        correct: "15 分鐘（至少 10 分鐘）",
+        wrongs: ["約 5 分鐘", "約 20 分鐘（與皮膚化學燒傷相同為最低要求）", "沖至不痛即可，無最短時間"],
+      },
+      {
+        scope: "core",
+        topic: "第11課 異物",
+        q: "倒勾（如魚鈎）已刺入皮膚，應？",
+        correct: "用軟墊墊高其四邊，避免患處受壓",
+        wrongs: [
+          "沿進入方向輕輕拔出",
+          "將倒勾推穿皮膚後由另一端取出",
+          "先剪斷外露部分，再用力抽出殘留倒勾",
+        ],
+      },
+
+      // 第12–15課
+      {
+        scope: "core",
+        topic: "第12課 軟組織受傷",
+        q: "扭傷可用什麼處理？",
+        correct: "冷敷法",
+        wrongs: [
+          "即時熱敷以促進血液循環",
+          "大力按摩傷處至紅腫消退",
+          "立即負重步行活動傷肢",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第12課 軟組織受傷",
+        q: "臀部或髖部扭傷應按什麼處理？",
+        correct: "作大腿骨骨折處理",
+        wrongs: [
+          "作一般軟組織扭傷，只需冷敷",
+          "作骨盆骨折以外的單純挫傷處理",
+          "作腰椎扭傷，鼓勵坐起活動",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第12課 軟組織受傷",
+        q: "關節脫位時應？",
+        correct: "切勿試圖復位，應當骨折處理",
+        wrongs: [
+          "急救員應盡快徒手復位以減輕痛楚",
+          "先活動關節數次再嘗試復位",
+          "只包紮固定，無需當骨折級別處理",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第12課 軟組織受傷",
+        q: "抽筋是指？",
+        correct: "肌肉不自主收縮，不能放鬆",
+        wrongs: [
+          "關節面完全分離的脫位狀態",
+          "韌帶部分撕裂的扭傷",
+          "骨骼出現裂紋但未移位",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第13課 骨折",
+        q: "下身傷肢被扭曲時，可用什麼將肢體輕沿骨骼軸心拉直？",
+        correct: "牽引法",
+        wrongs: [
+          "先強力屈曲關節再固定",
+          "旋轉傷肢至「正常外觀」再包紮",
+          "只墊高傷肢，不可作任何拉直",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第13課 骨折",
+        q: "處理骨折傷者時，切勿？",
+        correct: "給予飲食",
+        wrongs: ["保持傷肢穩定", "注意循環及感覺", "盡快求援"],
+      },
+      {
+        scope: "core",
+        topic: "第13課 骨折",
+        q: "跌倒時肩部先着地或手掌撐地，間接暴力可致？",
+        correct: "鎖骨骨折",
+        wrongs: ["肩胛骨直接暴力骨折為最典型", "上臂骨幹直接撞擊骨折", "腕骨壓碎性骨折為最常見"],
+      },
+      {
+        scope: "core",
+        topic: "第13課 骨折",
+        q: "多處肋骨骨折可造成胸部陷傷；下列何者不會造成胸部陷傷？",
+        correct: "哮喘發作",
+        wrongs: [
+          "多處肋骨骨折",
+          "形成對抗性呼吸的胸部損傷",
+          "複雜胸部外傷導致的反常呼吸",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第13課 骨折",
+        q: "複雜性肋骨骨折可能？",
+        correct: "咳出鮮紅帶泡沫的血",
+        wrongs: [
+          "咳出暗紅色血塊而無泡沫",
+          "只會胸痛，絕不會有咳血",
+          "痰中帶粉紅色泡沫（較似急性心臟衰竭）",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第13課 骨折",
+        q: "大腿骨幹骨折可引致？",
+        correct: "嚴重內出血",
+        wrongs: [
+          "主要只造成外出血，內出血少見",
+          "主要危險是氣胸",
+          "主要危險是急性腎衰竭而非出血",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第14課 急救物料及包紮",
+        q: "清潔的手帕可作？",
+        correct: "臨時敷料",
+        wrongs: [
+          "標準無菌敷料的正式替代品",
+          "彈性繃帶使用",
+          "夾板固定材料",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第14課 急救物料及包紮",
+        q: "敷料的作用不包括？",
+        correct: "止痛",
+        wrongs: ["防止細菌感染", "吸收傷口滲出的體液", "幫助血液凝結、加速止血"],
+      },
+      {
+        scope: "core",
+        topic: "第14課 急救物料及包紮",
+        q: "包紮後檢查循環：壓住指甲至變白，應於多久內回復正常顏色？",
+        correct: "約 2 秒內",
+        wrongs: ["約 5 秒內", "約 10 秒內", "約 15 秒內"],
+      },
+      {
+        scope: "core",
+        topic: "第14課 急救物料及包紮",
+        q: "繃帶卷包紮原則是？",
+        correct: "由下而上、由內至外，每圈覆蓋上一圈約 2/3",
+        wrongs: [
+          "由上而下、由外至內，每圈覆蓋約 1/3",
+          "由下而上、由外至內，每圈完全重疊",
+          "由上而下、由內至外，每圈互不覆蓋",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第15課 搬運傷者",
+        q: "扶行法中，下肢受傷時急救員應站在傷者？",
+        correct: "受傷一邊",
+        wrongs: [
+          "健側（未受傷一邊）",
+          "傷者後方以雙手扶腰",
+          "傷者正前方引導步行",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第15課 搬運傷者",
+        q: "手抱法適用於運送？",
+        correct: "手臂或足踝受傷的兒童",
+        wrongs: [
+          "疑似脊椎受傷的成人",
+          "大腿骨骨折的成人",
+          "人事不省且呼吸困難的成人",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第15課 搬運傷者",
+        q: "前後扶持法適用於？",
+        correct: "無骨折、不論清醒與否的患者（在適當情況下）",
+        wrongs: [
+          "有下肢骨折的患者",
+          "手臂或肩部受傷的患者",
+          "疑似脊椎受傷的患者",
+        ],
+      },
+      {
+        scope: "core",
+        topic: "第15課 搬運傷者",
+        q: "手臂或肩部受傷時，不應使用？",
+        correct: "前後扶持法",
+        wrongs: [
+          "扶行法（視乎傷勢及情況）",
+          "適當的上肢承托與固定",
+          "等待救援並保持傷者穩定",
+        ],
+      },
+    ];
+
+    const EXTRA_BANK = [{"scope":"extra","topic":"範圍外 · 急救原則","q":"初級評估（初步檢查）的主要目的是？","correct":"找出即時危及生命的問題並優先處理","wrongs":["完成詳細全身檢查後才處理任何問題","先收集完整病歷再開始檢查","只量體溫及血壓"]},{"scope":"extra","topic":"範圍外 · 急救原則","q":"確保現場安全後，對反應的檢查常用方法包括？","correct":"輕拍雙肩並大聲呼喚","wrongs":["用力搖晃頭部","先針刺手指測試痛覺","只觀察瞳孔不呼喚"]},{"scope":"extra","topic":"範圍外 · 急救原則","q":"召喚救援時，應優先提供的資料不包括？","correct":"傷病者的詳細保險編號","wrongs":["事發正確位置","傷病者人數及大概傷勢","已採取的急救措施"]},{"scope":"extra","topic":"範圍外 · 急救原則","q":"多傷病者場面，分類的主要目的是？","correct":"按傷勢緩急決定處理先後次序","wrongs":["按年齡由小至大處理","按到達現場先後處理","只處理會走路的傷者"]},{"scope":"extra","topic":"範圍外 · 急救原則","q":"急救員保護自己免受感染的基本措施包括？","correct":"戴手套、注意體液防護","wrongs":["不需任何防護只要洗手","只用口罩不必手套","只在醫院內才需防護"]},{"scope":"extra","topic":"範圍外 · 急救原則","q":"移動傷病者前應先考慮？","correct":"是否有必要移動及有否頸椎／脊椎受傷風險","wrongs":["一律立即移離現場","先餵水再移動","只量血壓正常即可任意搬動"]},{"scope":"extra","topic":"範圍外 · 急救原則","q":"同意（consent）方面，清醒成人通常應？","correct":"在可行情況下先徵得同意才施行急救","wrongs":["無需理會傷病者意願","只向旁觀者解釋即可","人事不省者亦必須等家屬簽署才可救"]},{"scope":"extra","topic":"範圍外 · 急救原則","q":"人事不省成人無法表示同意時，一般按什麼原則處理？","correct":"推定同意（implied consent）以拯救生命","wrongs":["完全不可觸碰","必須等律師到場","只可觀察不可急救"]},{"scope":"extra","topic":"範圍外 · 急救原則","q":"離開現場移交救護人員時，應？","correct":"簡潔報告所見、所做及傷病者反應變化","wrongs":["無需交接直接離開","只交身份證不理傷勢","要求救護先簽名才交資料"]},{"scope":"extra","topic":"範圍外 · 急救原則","q":"下列哪項最能描述「可預防的死亡」在急救中的意義？","correct":"及早處理氣道、呼吸、循環可避免部分死亡","wrongs":["所有死亡都無法預防","只有手術才能預防死亡","只需包紮即可預防所有死亡"]},{"scope":"extra","topic":"範圍外 · 氣道與呼吸","q":"暢通氣道後，檢查呼吸應？","correct":"看、聽、感覺約 10 秒","wrongs":["只看胸口 1 秒","量血壓代替檢查呼吸","先做 30 次壓胸再查呼吸"]},{"scope":"extra","topic":"範圍外 · 氣道與呼吸","q":"正常呼吸的特點不包括？","correct":"每分鐘少於 6 次仍屬正常","wrongs":["胸廓對稱起伏","速率在正常範圍","無明顯呼吸困難"]},{"scope":"extra","topic":"範圍外 · 氣道與呼吸","q":"發紺最常見於？","correct":"嘴唇、指甲等末梢部位呈紫藍色","wrongs":["只有腳掌心發紅","頭髮變色","只有耳垂發白而無其他徵象"]},{"scope":"extra","topic":"範圍外 · 氣道與呼吸","q":"哮喘發作急救重點包括？","correct":"協助使用其支氣管擴張劑吸入器，安撫並取舒適坐姿","wrongs":["強迫平臥抬高雙腳","禁止使用其吸入藥物","立即施行腹部擠壓法"]},{"scope":"extra","topic":"範圍外 · 氣道與呼吸","q":"過度換氣（hyperventilation）傷病者常有？","correct":"呼吸急促、手脚發麻、焦慮","wrongs":["呼吸完全停止","必然發紺及人事不省","只有發燒無呼吸改變"]},{"scope":"extra","topic":"範圍外 · 氣道與呼吸","q":"張力性氣胸的危險在於？","correct":"胸腔壓力增加影響呼吸及循環","wrongs":["只會輕微胸痛無生命危險","只影響消化系統","只會流鼻血"]},{"scope":"extra","topic":"範圍外 · 氣道與呼吸","q":"開放性氣胸（吸吮性胸傷）處理原則包括？","correct":"用適當敷料覆蓋傷口並按指引固定（注意活瓣問題）","wrongs":["用力挖大傷口幫助排氣","禁止任何覆蓋","立即腹部擠壓"]},{"scope":"extra","topic":"範圍外 · 氣道與呼吸","q":"異物哽塞：成人可咳嗽時應？","correct":"鼓勵其繼續咳嗽","wrongs":["立即腹部擠壓","立即拍背至其倒下","灌水沖走異物"]},{"scope":"extra","topic":"範圍外 · 氣道與呼吸","q":"成人嚴重哽塞（不能咳嗽／說話）應？","correct":"交替拍背與腹部擠壓（按現行程序）","wrongs":["只給飲水","只觀察不做任何事","先做壓胸 30 次"]},{"scope":"extra","topic":"範圍外 · 氣道與呼吸","q":"人事不省哽塞傷病者應？","correct":"小心放低，開始心肺復甦程序並檢查口腔","wrongs":["繼續站立拍背","只做腹部擠壓不放低","立即進食嘗試推開異物"]},{"scope":"extra","topic":"範圍外 · 氣道與呼吸","q":"兒童哽塞處理與成人相比，應特別注意？","correct":"力度與手法需配合體型，程序按兒童指引","wrongs":["完全使用與成人相同力度","不可拍背","只可吹氣不可拍背"]},{"scope":"extra","topic":"範圍外 · 氣道與呼吸","q":"呼吸停止但有脈搏時，吹氣頻率成人約？","correct":"每 5–6 秒一次（約每分鐘 10–12 次，按教材）","wrongs":["每秒一次不停吹","每分鐘只吹 2 次","無需定時，隨意吹"]},{"scope":"extra","topic":"範圍外 · CPR 與 AED","q":"高品質壓胸的要素不包括？","correct":"按壓後無需讓胸廓完全回彈","wrongs":["足夠深度","足夠速率","減少中斷"]},{"scope":"extra","topic":"範圍外 · CPR 與 AED","q":"壓胸位置（成人）一般在？","correct":"胸骨下半部中央","wrongs":["劍突尖端","左乳頭外側","上腹部"]},{"scope":"extra","topic":"範圍外 · CPR 與 AED","q":"兩位急救員交替壓胸的原因是？","correct":"減少疲勞以維持按壓質素","wrongs":["增加中斷時間","只為練習默契","法規強制每 5 秒換人"]},{"scope":"extra","topic":"範圍外 · CPR 與 AED","q":"AED 電極片應貼於？","correct":"按圖示位置（通常右上胸及左下胸外側）","wrongs":["兩片都貼在背部","兩片重疊貼在心口","只貼一邊肩膀"]},{"scope":"extra","topic":"範圍外 · CPR 與 AED","q":"AED 分析心律期間應？","correct":"確保無人觸碰傷病者","wrongs":["繼續壓胸","同時吹氣","移動傷病者"]},{"scope":"extra","topic":"範圍外 · CPR 與 AED","q":"AED 指示电击後應立即？","correct":"繼續高品質 CPR（按語音提示）","wrongs":["等待 5 分鐘再做任何事","立即再电击三次不等分析","停止所有急救"]},{"scope":"extra","topic":"範圍外 · CPR 與 AED","q":"傷病者胸口有藥貼時，使用 AED 應？","correct":"除去藥貼並抹乾皮膚後再貼電極","wrongs":["電極直接貼在藥貼上","不可使用 AED","用水弄濕藥貼再贴"]},{"scope":"extra","topic":"範圍外 · CPR 與 AED","q":"傷病者躺在水中／胸部大量積水時？","correct":"移至安全乾燥處，抹乾胸膛再使用 AED","wrongs":["可在深水中直接电击","AED 完全不能用於曾遇水者","先澆更多水再电击"]},{"scope":"extra","topic":"範圍外 · CPR 與 AED","q":"孕婦需要 CPR 時？","correct":"仍應進行高品質 CPR，並盡快專業救援","wrongs":["因懷孕禁止壓胸","只可吹氣不可壓胸","必須側臥才能壓胸否則不做"]},{"scope":"extra","topic":"範圍外 · CPR 與 AED","q":"CPR 期間出現嘔吐應？","correct":"將頭轉向一側清理口腔後繼續","wrongs":["完全停止不再急救","繼續壓胸不理會氣道","立即進食中和"]},{"scope":"extra","topic":"範圍外 · CPR 與 AED","q":"兒童 AED 若無兒童電極？","correct":"可按指引使用成人電極（注意位置勿重疊）","wrongs":["絕對不可用成人電極","用成人電極貼在臉上","只可吹氣等待兒童電極"]},{"scope":"extra","topic":"範圍外 · CPR 與 AED","q":"壓胸中斷應盡量？","correct":"減至最短","wrongs":["每次中斷至少 1 分鐘","中斷愈長愈好","每按 5 次停 30 秒"]},{"scope":"extra","topic":"範圍外 · CPR 與 AED","q":"下列哪項最能提高除顫成功機會？","correct":"及早 CPR 及及早除顫","wrongs":["延遲至醫院才開始任何處理","只包紮不理心跳","先量全套生命表徵 20 分鐘"]},{"scope":"extra","topic":"範圍外 · CPR 與 AED","q":"心搏停止常見可除顫心律包括？","correct":"心室纖維性顫動（VF）等","wrongs":["正常竇性心律","完全沒有電氣活動時 AED 一定电击","竇性心動過緩一律电击"]},{"scope":"extra","topic":"範圍外 · 循環與休克","q":"休克的共同特點是？","correct":"組織灌注不足","wrongs":["必然高燒","必然血壓升高","只會頭痛"]},{"scope":"extra","topic":"範圍外 · 循環與休克","q":"低血容量休克常見原因？","correct":"大量失血或脫水","wrongs":["單純情緒緊張而無體液流失","只吃太多鹽","只睡眠不足"]},{"scope":"extra","topic":"範圍外 · 循環與休克","q":"休克早期徵象可包括？","correct":"脈搏快而弱、膚色蒼白濕冷、焦慮","wrongs":["脈搏慢而有力、皮膚乾熱潮紅","完全無任何外表改變","只有腳趾麻痺"]},{"scope":"extra","topic":"範圍外 · 循環與休克","q":"處理休克傷病者一般原則包括？","correct":"保持氣道、止血、保暖、正確體位、盡快送院","wrongs":["大量餵食熱湯","鼓勵站立行走","用冰水全身淋浴"]},{"scope":"extra","topic":"範圍外 · 循環與休克","q":"疑有下肢創傷之休克傷病者抬高雙腳前應？","correct":"排除明顯骨折／創傷不宜抬高的情況","wrongs":["一律強行抬高雙腳","先餵食再抬腳","只抬高頭部"]},{"scope":"extra","topic":"範圍外 · 循環與休克","q":"心源性休克與低血容量休克不同在於？","correct":"心源性多因心臟泵血功能衰竭","wrongs":["兩者成因完全相同","心源性只由脫水引起","低血容量只由心律失常引起"]},{"scope":"extra","topic":"範圍外 · 循環與休克","q":"過敏性休克可迅速出現？","correct":"氣道腫脹、呼吸困難、循環衰竭","wrongs":["只會輕微皮膚痕癢永無危險","只會便秘","只會視力提升"]},{"scope":"extra","topic":"範圍外 · 循環與休克","q":"腎上腺素自動注射器一般注射於？","correct":"大腿外側中段肌肉","wrongs":["前臂皮內","臀部隨意皮下","直接注射入靜脈（由傷者自行）"]},{"scope":"extra","topic":"範圍外 · 循環與休克","q":"昏厥傷病者清醒後應？","correct":"檢查有否受傷，建議休息並評估是否需送院","wrongs":["立即劇烈運動","立刻駕駛離開","強制進食高脂餐"]},{"scope":"extra","topic":"範圍外 · 循環與休克","q":"防止昏厥復發，初醒後宜？","correct":"先坐起觀察，避免突然站立","wrongs":["立即起立快跑","低頭至膝下維持 30 分鐘強制","禁止休息"]},{"scope":"extra","topic":"範圍外 · 心臟問題","q":"心絞痛與心臟病發的分別，下列較正確？","correct":"心絞痛常因活動誘發，休息或藥物後可緩解；心臟病發持續且更危急","wrongs":["兩者完全無法區分亦無緩急分別","心臟病發一定比心絞痛輕微","心絞痛必然導致即時心搏停止"]},{"scope":"extra","topic":"範圍外 · 心臟問題","q":"懷疑心臟病發，除休息及求援外，若無禁忌可考慮？","correct":"按指引協助服用阿士匹靈（如適用）","wrongs":["給予大量鎮靜安眠藥","立即灌酒","禁止任何藥物包括其隨身心臟藥"]},{"scope":"extra","topic":"範圍外 · 心臟問題","q":"心臟病發傷病者最適體位常為？","correct":"半坐臥，減低心臟負荷","wrongs":["頭低腳高","俯卧","倒立"]},{"scope":"extra","topic":"範圍外 · 心臟問題","q":"脷底丸（硝酸甘油類）的作用主要是？","correct":"擴張血管，減輕心絞痛","wrongs":["升血壓至極高水平","抗生素消炎","止咳化痰"]},{"scope":"extra","topic":"範圍外 · 心臟問題","q":"服用脷底丸後常見副作用包括？","correct":"頭痛、面紅、低血壓感覺","wrongs":["必然骨折","即時失聰","皮膚一定壞死"]},{"scope":"extra","topic":"範圍外 · 心臟問題","q":"左心衰竭可導致？","correct":"肺水腫、呼吸困難","wrongs":["只下肢水腫而無呼吸影響","只便秘","只流鼻水"]},{"scope":"extra","topic":"範圍外 · 心臟問題","q":"右心衰竭較常表現？","correct":"下肢水腫、頸靜脈怒張等","wrongs":["只有咳粉紅色泡沫痰而無水腫可能","只會高燒","只會皮疹"]},{"scope":"extra","topic":"範圍外 · 出血與創傷","q":"毛細血管出血特點是？","correct":"血色鮮紅或暗，緩慢滲出","wrongs":["呈脈動狀噴出","必然在數秒內致命","完全不出血"]},{"scope":"extra","topic":"範圍外 · 出血與創傷","q":"靜脈出血特點是？","correct":"暗紅色，較穩定流出","wrongs":["鮮紅色脈動噴出","一定無色","只會內出血"]},{"scope":"extra","topic":"範圍外 · 出血與創傷","q":"動脈出血特點是？","correct":"鮮紅色，可呈脈動噴出","wrongs":["只緩慢滲出","必然暗黑色","一定自行停止無需處理"]},{"scope":"extra","topic":"範圍外 · 出血與創傷","q":"使用止血帶的情況應？","correct":"嚴重肢體出血無法以直接壓法控制時，按培訓指引使用","wrongs":["任何小擦傷都優先用止血帶","可隨意長時間綁紮不理時間","止血帶應綁在傷口正上方皮膚缺損處"]},{"scope":"extra","topic":"範圍外 · 出血與創傷","q":"斷肢的處理應？","correct":"斷肢用清潔物料包好，放入膠袋再置於冰水混合物旁（勿直接浸冰）","wrongs":["斷肢直接丟棄","斷肢直接泡在冰水中","斷肢與傷者傷口縫在一起現場接合"]},{"scope":"extra","topic":"範圍外 · 出血與創傷","q":"嵌入傷口的異物應？","correct":"不要拔除，固定四周後送院","wrongs":["立即拔出以利包紮","用力推入更深處","用火消毒後拔出"]},{"scope":"extra","topic":"範圍外 · 出血與創傷","q":"內出血的可疑徵象包括？","correct":"面色蒼白、脈快而弱、腹痛或胸痛、休克徵象","wrongs":["只有皮膚輕微發紅","必然可見大量外出血","只會高興興奮"]},{"scope":"extra","topic":"範圍外 · 出血與創傷","q":"頭皮出血的特點？","correct":"血管豐富，可大量出血","wrongs":["頭皮從不大量出血","只會內出血","包紮完全無用"]},{"scope":"extra","topic":"範圍外 · 出血與創傷","q":"鼻出血處理，傷病者應？","correct":"坐下稍向前傾，捏住鼻翼軟部約 10 分鐘","wrongs":["仰頭讓血流向咽喉","平臥抬高雙腳","用力擤鼻至血塊排出"]},{"scope":"extra","topic":"範圍外 · 出血與創傷","q":"耳道出血且疑顱底骨折時？","correct":"不要堵塞耳道，讓液體引流出並送院","wrongs":["用力塞緊耳道防流血","用吸管吸出液體","立即灌藥入耳"]},{"scope":"extra","topic":"範圍外 · 出血與創傷","q":"穿破性胸部傷口處理重點？","correct":"覆蓋傷口，注意呼吸，盡快送院","wrongs":["擴大傷口幫助呼吸","加壓於腹部代替胸部","禁止任何覆蓋"]},{"scope":"extra","topic":"範圍外 · 出血與創傷","q":"腹部開放傷有內臟脱出時？","correct":"勿將內臟推回，用濕潤清潔敷料覆蓋","wrongs":["立即將內臟塞回腹腔","用乾毛巾大力摩擦","給傷者進食"]},{"scope":"extra","topic":"範圍外 · 出血與創傷","q":"擠壓傷解除重壓前應注意？","correct":"有擠壓綜合症風險，需專業處理及盡快送院","wrongs":["可慢慢解除無需醫療跟進","解除後即可劇烈活動","只飲水即可完全解決"]},{"scope":"extra","topic":"範圍外 · 出血與創傷","q":"刺傷的主要危險包括？","correct":"深部組織及器官損傷、感染、內出血","wrongs":["只會表皮痛楚","從不影響內臟","只需擦藥水"]},{"scope":"extra","topic":"範圍外 · 出血與創傷","q":"槍傷現場急救應？","correct":"確保安全、止血、支持生命徵象、盡快送院","wrongs":["先找子彈殼作證據才救傷者","現場進行手術取彈","不處理出血"]},{"scope":"extra","topic":"範圍外 · 燒傷","q":"燒傷嚴重程度評估包括？","correct":"深度、範圍、位置及傷者因素","wrongs":["只看顏色一個因素","只問痛不痛","只量體溫"]},{"scope":"extra","topic":"範圍外 · 燒傷","q":"九法則（Rule of Nines）用於？","correct":"估算成人燒傷體表面積","wrongs":["量血壓","計算壓胸深度","評估骨折數目"]},{"scope":"extra","topic":"範圍外 · 燒傷","q":"手掌面積約等於體表面積的？","correct":"約 1%","wrongs":["約 9%","約 18%","約 50%"]},{"scope":"extra","topic":"範圍外 · 燒傷","q":"呼吸道燒傷的可疑徵象？","correct":"面部燒傷、口鼻煙塵、聲音嘶啞、呼吸困難","wrongs":["只有腳底水泡","只會肚痛","完全無呼吸症狀"]},{"scope":"extra","topic":"範圍外 · 燒傷","q":"燒傷水泡應？","correct":"不要刺破","wrongs":["全部刺破引流","剪去死皮至出血","塗酸腐蚀"]},{"scope":"extra","topic":"範圍外 · 燒傷","q":"電燒傷可能出現？","correct":"入口與出口傷口，深部組織損傷","wrongs":["只有表皮微紅永無深傷","不需送院","一定無心律影響"]},{"scope":"extra","topic":"範圍外 · 燒傷","q":"化學燒傷沖洗時應注意？","correct":"保護自己，除去污染衣物，大量清水持續沖洗","wrongs":["用強酸中和強鹼在皮膚上混合","只抹乾不沖水","少量水點濕即可"]},{"scope":"extra","topic":"範圍外 · 燒傷","q":"瀝青燙傷應？","correct":"以冷水冷卻，不要強行除去已凝固瀝青","wrongs":["趁熱撕去瀝青","用汽油擦洗皮膚","用火再融化瀝出"]},{"scope":"extra","topic":"範圍外 · 燒傷","q":"日灸處理包括？","correct":"離開日曬、冷卻、補水、保護皮膚","wrongs":["繼續暴曬至脫皮","塗工業溶劑","用沸水淋皮膚"]},{"scope":"extra","topic":"範圍外 · 燒傷","q":"燒傷範圍大時最需警惕？","correct":"體液流失、休克、低體溫及感染","wrongs":["只會輕微痕癢","一定短期內完全無生命危險","只需維他命"]},{"scope":"extra","topic":"範圍外 · 神經系統","q":"頭部受傷後應觀察？","correct":"意識、嘔吐、頭痛、肢體無力、瞳孔變化等","wrongs":["只觀察有否發燒","完全不需觀察","只看食欲"]},{"scope":"extra","topic":"範圍外 · 神經系統","q":"懷疑頸椎受傷時移動原則？","correct":"尽量減少移動，需移動時保持頭頸軀幹成一直線","wrongs":["任意扭轉頭部檢查反應","用力搖頭測試疼痛","坐起活動頸部"]},{"scope":"extra","topic":"範圍外 · 神經系統","q":"復原臥式的主要目的？","correct":"保持氣道暢通，減少誤吸風險","wrongs":["升高血壓至危險水平","固定骨折","加速止血"]},{"scope":"extra","topic":"範圍外 · 神經系統","q":"腦震盪可能出現？","correct":"短暫意識改變、頭痛、記憶混亂","wrongs":["必然即時死亡","完全無任何症狀可能被排除不用觀察","只會腳痛"]},{"scope":"extra","topic":"範圍外 · 神經系統","q":"中風 FAST 評估中的 F 通常指？","correct":"Face 面部下垂","wrongs":["Fever 發燒","Foot 腳痛","Finger 手指骨折"]},{"scope":"extra","topic":"範圍外 · 神經系統","q":"中風傷病者應？","correct":"保持氣道、記錄發作時間、盡快送院","wrongs":["給進食防低血糖一律","大量喝水後觀察一天","先行駛回家休息"]},{"scope":"extra","topic":"範圍外 · 神經系統","q":"癲癇發作停止後應？","correct":"檢查氣道呼吸，置於復原臥式，評估有否外傷","wrongs":["立即強迫站立跑步","塞藥入牙關未開之口中","用力拍臉至醒"]},{"scope":"extra","topic":"範圍外 · 神經系統","q":"癲癇持續發作（status）危險在於？","correct":"缺氧及腦損傷風險，需緊急醫療","wrongs":["完全無危險","只會皮膚痕癢","只需睡覺"]},{"scope":"extra","topic":"範圍外 · 神經系統","q":"糖尿病傷病者突然昏迷，現場不知高低血糖時？","correct":"按培訓處理：可給糖份若能安全吞嚥／按指引，並盡快送院","wrongs":["注射胰島素即使不懂劑量","禁止任何糖份亦不准送院","只觀察至自然清醒"]},{"scope":"extra","topic":"範圍外 · 神經系統","q":"低血糖常見誘因？","correct":"用藥後進食不足、運動過量等","wrongs":["只會因睡太多","只會因飲水過多","與飲食藥物無關"]},{"scope":"extra","topic":"範圍外 · 神經系統","q":"高血糖與低血糖相比，起病常？","correct":"較緩慢","wrongs":["一定更急驟於數秒內","完全無分別","高血糖從不危及生命"]},{"scope":"extra","topic":"範圍外 · 神經系統","q":"偏頭痛與中風的分別，急救上應？","correct":"難以現場確定時按較嚴重情況處理並求醫","wrongs":["一律當偏頭痛不理","中風可用止痛藥完全治癒現場","無需評估時間窗"]},{"scope":"extra","topic":"範圍外 · 體溫","q":"體溫過低傷病者應？","correct":"移離寒冷環境、保溫、處理濕衣、溫和復溫","wrongs":["用熱水直接淋四肢劇烈摩擦","給飲酒加速循環","繼續浸於冷水"]},{"scope":"extra","topic":"範圍外 · 體溫","q":"嚴重體溫過低者粗暴搬動可能？","correct":"誘發心律失常","wrongs":["立即完全復原","只會令其開心","無任何影響"]},{"scope":"extra","topic":"範圍外 · 體溫","q":"凍瘡處理應？","correct":"逐漸復溫，不要用力按摩或用火烤","wrongs":["火烤至發紅","大力揉搓至疼痛","刺破水泡強制"]},{"scope":"extra","topic":"範圍外 · 體溫","q":"熱痙攣主要與？","correct":"出汗導致鹽分及水分流失有關","wrongs":["細菌感染腦膜","單純缺乏睡眠","維他命 C 中毒"]},{"scope":"extra","topic":"範圍外 · 體溫","q":"熱衰竭與中暑的重要分別？","correct":"中暑時體溫調節失效，皮膚可乾熱，意識改變更嚴重","wrongs":["兩者完全相同","熱衰竭一定比中暑危險得多且無汗機制相反永恆","中暑一定皮膚濕冷"]},{"scope":"extra","topic":"範圍外 · 體溫","q":"中暑急救包括？","correct":"迅速降溫、移至陰涼、支持氣道呼吸循環、送院","wrongs":["蓋厚被發汗","給熱飲","劇烈運動散熱"]},{"scope":"extra","topic":"範圍外 · 體溫","q":"嬰兒及長者對體溫變化？","correct":"較敏感，較易出現體溫失調","wrongs":["完全不受影響","只怕熱不怕冷","只怕冷不怕熱"]},{"scope":"extra","topic":"範圍外 · 中毒","q":"中毒途徑主要包括？","correct":"吞食、吸入、吸收、注射","wrongs":["只有吞食一種","只有皮膚接觸","不會經呼吸道"]},{"scope":"extra","topic":"範圍外 · 中毒","q":"懷疑服毒，不應？","correct":"盲目催吐（除非專業指示）","wrongs":["保留藥物容器送院","記錄可能毒物名稱與時間","維持氣道"]},{"scope":"extra","topic":"範圍外 · 中毒","q":"吸入一氧化碳的可疑情境？","correct":"密閉空間燃料燃燒、頭痛暈眩多人同時不適","wrongs":["只在高山晴天","只會皮膚燒傷","完全無系統性症狀"]},{"scope":"extra","topic":"範圍外 · 中毒","q":"一氧化碳中毒傷病者應？","correct":"移至新鮮空氣處，支持呼吸，送院","wrongs":["繼續留在現場休息","用塑膠袋罩頭","只喝牛奶解毒即可回家"]},{"scope":"extra","topic":"範圍外 · 中毒","q":"腐蝕劑服下後？","correct":"不要催吐，用水或牛奶稀釋與否按專業指引，盡快送院","wrongs":["立即催吐","給強酸中和強鹼口服","觀察一天不求醫"]},{"scope":"extra","topic":"範圍外 · 中毒","q":"藥物過量人事不省應？","correct":"氣道優先，復原臥式，帶藥物資料送院","wrongs":["灌大量水醒胃","注射不明解毒劑","不做氣道處理"]},{"scope":"extra","topic":"範圍外 · 中毒","q":"植物／野菇誤食？","correct":"保留樣本，勿催吐，送院","wrongs":["多吃其他菇中和","立即酒精消毒腸胃","不需處理"]},{"scope":"extra","topic":"範圍外 · 中毒","q":"注入毒品／針刺傷害急救員應？","correct":"注意個人防護，按暴露後程序處理傷口並求醫","wrongs":["用口吸出血液","忽略小刺傷","與傷者共用針具檢查"]},{"scope":"extra","topic":"範圍外 · 異物","q":"眼內進入砂塵等非嵌入異物？","correct":"可用清水沖洗或眨眼嘗試排出","wrongs":["用牙籤挑","揉眼至出血","用口吹灰塵入更深"]},{"scope":"extra","topic":"範圍外 · 異物","q":"隱形眼鏡佩戴者眼傷時？","correct":"不要強行在腫痛下硬除，按情況處理並求醫","wrongs":["必須現場強迫除鏡","無視不適繼續戴","用酒精洗鏡片戴回"]},{"scope":"extra","topic":"範圍外 · 異物","q":"昆蟲入耳？","correct":"可按指引用適當方法處理或求醫，勿用尖物挖","wrongs":["用筷子深入夾出","用力掏耳","灌滾油"]},{"scope":"extra","topic":"範圍外 · 異物","q":"豆類等遇水膨脹物入耳鼻？","correct":"不要注水，盡快送醫","wrongs":["大量灌水脹出","用針刺破","不理會"]},{"scope":"extra","topic":"範圍外 · 異物","q":"魚鈎倒勾已穿過皮膚兩端？","correct":"可按培訓剪鉤後取出或固定送院（視情況）","wrongs":["用力逆向硬拔倒勾","推回原路撕裂取出","火燒魚鈎"]},{"scope":"extra","topic":"範圍外 · 異物","q":"鼻腔異物兒童常見處理原則？","correct":"不要盲目挖取，鼓勵用口呼吸，送醫","wrongs":["用鑷子盡力深入夾取","對側鼻孔大力灌水高壓","留待自行消化"]},{"scope":"extra","topic":"範圍外 · 骨與關節","q":"閉合性骨折是指？","correct":"皮膚完整的骨折","wrongs":["骨骼完全無裂縫","一定有骨穿出皮膚","只有脫位無骨折"]},{"scope":"extra","topic":"範圍外 · 骨與關節","q":"開放性骨折危險在於？","correct":"出血、感染及周邊組織損傷","wrongs":["比閉合性更安全","從不感染","不必固定"]},{"scope":"extra","topic":"範圍外 · 骨與關節","q":"骨折一般徵象包括？","correct":"痛、腫、變形、功能喪失、異常活動","wrongs":["只有輕微痕癢","必然立即不痛","肢體一定變長"]},{"scope":"extra","topic":"範圍外 · 骨與關節","q":"夾板固定原則？","correct":"固定傷處上下關節，鬆緊適當並檢查循環","wrongs":["只固定骨折中央 1 cm","愈緊愈好至肢端發紺","固定後不必再查循環"]},{"scope":"extra","topic":"範圍外 · 骨與關節","q":"疑股骨骨折應？","correct":"少搬動、固定、防休克、送院","wrongs":["扶行練習走路","坐起做伸展","按摩至復位"]},{"scope":"extra","topic":"範圍外 · 骨與關節","q":"前臂骨折（肘可屈）常用？","correct":"承托及適當吊帶／包紮固定","wrongs":["強行伸直懸吊於身後","完全不固定自由擺動","綁於健側大腿"]},{"scope":"extra","topic":"範圍外 · 骨與關節","q":"肋骨骨折傷病者常取？","correct":"半坐臥，傷側或按舒適承托","wrongs":["俯卧壓胸","倒臥頭低","用力深呼吸測試"]},{"scope":"extra","topic":"範圍外 · 骨與關節","q":"骨盆骨折主要危險？","correct":"大量內出血及休克","wrongs":["只會輕微瘀傷","從不影響行走能力評估外的危險","只需外擦藥油"]},{"scope":"extra","topic":"範圍外 · 骨與關節","q":"脊椎受傷後肢體麻痺應？","correct":"當作脊椎損傷處理，減少移動","wrongs":["拉扯肢體測試肌力至極限","按摩至恢復感覺","扶走活動筋骨"]},{"scope":"extra","topic":"範圍外 · 骨與關節","q":"脫位與骨折現場有時難分，應？","correct":"按骨折原則固定，不復位","wrongs":["一律當場復位","只冰敷不固定","扭動至「卡入」聲"]},{"scope":"extra","topic":"範圍外 · 骨與關節","q":"扭傷 RICE 中的 I 常指？","correct":"Ice 冰敷／冷敷","wrongs":["Inject 注射","Incise 切開","Ignore 不理"]},{"scope":"extra","topic":"範圍外 · 骨與關節","q":"拉傷（strain）主要涉及？","correct":"肌肉或肌腱","wrongs":["只關節囊與韌帶（扭傷較相關）","只骨骼","只皮膚"]},{"scope":"extra","topic":"範圍外 · 骨與關節","q":"韌帶扭傷（sprain）主要涉及？","correct":"韌帶","wrongs":["只骨髓","只指甲","只頭髮"]},{"scope":"extra","topic":"範圍外 · 包紮物料","q":"三角巾可作？","correct":"吊帶、包紮、固定等","wrongs":["內服止血","量體溫","代替 AED"]},{"scope":"extra","topic":"範圍外 · 包紮物料","q":"捲軸繃帶包紮過緊的徵象？","correct":"肢端蒼白、發紺、麻痺、毛細血管充盈差","wrongs":["傷者表示舒適溫暖","肢端顏色正常","循環較包紮前改善"]},{"scope":"extra","topic":"範圍外 · 包紮物料","q":"敷料應？","correct":"超過傷口邊緣，保持乾淨","wrongs":["小於傷口中央一點","用污染布料即可","每天用口水弄濕"]},{"scope":"extra","topic":"範圍外 · 包紮物料","q":"止血貼適用於？","correct":"小傷口","wrongs":["大動脈噴血","開放性腹傷","胸部吸吮傷作為唯一處理"]},{"scope":"extra","topic":"範圍外 · 包紮物料","q":"彈性繃帶常用於？","correct":"承托扭傷等（注意勿過緊）","wrongs":["替代夾板處理所有開放骨折","綁頸止血","蒙眼作為標準眼傷唯一法"]},{"scope":"extra","topic":"範圍外 · 包紮物料","q":"包紮原則「由遠端向近端」有助？","correct":"促進靜脈回流及均勻壓力","wrongs":["阻斷所有動脈血流為目的","令肢端必然水腫","只為美觀"]},{"scope":"extra","topic":"範圍外 · 包紮物料","q":"敷料浸滿血時？","correct":"外加敷料加壓，不輕易移除原有敷料","wrongs":["立即全撤換令傷口暴露","停止加壓","用水冲走血再裸露"]},{"scope":"extra","topic":"範圍外 · 搬運","q":"緊急搬運的適應情況？","correct":"現場有即時危險（火、倒塌、有毒氣體等）","wrongs":["只為方便拍照","傷勢穩定亦一律扛走跑動","可步行者強制抱抬"]},{"scope":"extra","topic":"範圍外 · 搬運","q":"單人拖行法適用於？","correct":"緊急移離危險區且只有一人時","wrongs":["疑脊椎傷的常規舒適搬運首選","長途運送首選","骨折固定後的休閒散步"]},{"scope":"extra","topic":"範圍外 · 搬運","q":"椅抬法需要？","correct":"兩名急救員及合適座椅","wrongs":["只需一人單手","無需溝通","傷者必須人事不省才可用"]},{"scope":"extra","topic":"範圍外 · 搬運","q":"抬擔架上下樓梯應？","correct":"協調步伐，保持相對水平，溝通口令","wrongs":["快速奔跑不定節奏","頭側必定朝下不論傷勢","無需固定傷者"]},{"scope":"extra","topic":"範圍外 · 搬運","q":"搬運脊柱傷病者最好？","correct":"足夠人手，保持直線，使用適當器材","wrongs":["一人抱起扭轉上落車","讓傷者自行爬行","坐姿搖晃搬運"]},{"scope":"extra","topic":"範圍外 · 環境與特殊","q":"遇溺生還者即使看似好轉仍應？","correct":"送院觀察（繼發性溺水等風險）","wrongs":["可立即劇烈游泳再測","不需醫療跟進","只喝熱飲即可保證無虞"]},{"scope":"extra","topic":"範圍外 · 環境與特殊","q":"閃電擊傷可能導致？","correct":"心搏呼吸停止、燒傷、神經損傷","wrongs":["完全無生命危險","只會衣物破損","一定即時清醒無後遺"]},{"scope":"extra","topic":"範圍外 · 環境與特殊","q":"高山病早期處理？","correct":"停止上升、下降高度、休息、求醫","wrongs":["繼續快速登頂","劇烈運動適應","大量飲酒保暖"]},{"scope":"extra","topic":"範圍外 · 環境與特殊","q":"潛水相關損傷出現神經症狀應？","correct":"當作減壓病等緊急情況，吸氧（如有）並送院","wrongs":["再下潛一次自癒","只睡一覺","按摩即可"]},{"scope":"extra","topic":"範圍外 · 環境與特殊","q":"毒蛇咬傷原則？","correct":"減少活動、固定傷肢、送院，不切開吸吮","wrongs":["切開傷口吸出毒液","酒精燒灼傷口","電击解毒"]},{"scope":"extra","topic":"範圍外 · 環境與特殊","q":"水母刺傷常見處理方向？","correct":"按當地指引（如海水沖洗等），除去觸手，求醫如嚴重","wrongs":["用淡水大力摩擦所有品種一律","用尿液為唯一標準療法","抓撓至出血"]},{"scope":"extra","topic":"範圍外 · 兒童與嬰兒","q":"兒童氣道與成人不同，操作時應注意？","correct":"頭部位置適中，避免過度後仰","wrongs":["頭部後仰比成人更極端","不可暢通氣道","只可腹部擠壓嬰兒"]},{"scope":"extra","topic":"範圍外 · 兒童與嬰兒","q":"嬰兒人工呼吸常用？","correct":"口對口鼻","wrongs":["只對單側鼻孔大力吹至腹脹無胸起","禁止任何吹氣","只對耳朵吹氣"]},{"scope":"extra","topic":"範圍外 · 兒童與嬰兒","q":"兒童脫水徵象包括？","correct":"尿少、口乾、囟門凹陷（嬰兒）、萎靡","wrongs":["只有多尿","皮膚一定水腫","必然多汗活躍"]},{"scope":"extra","topic":"範圍外 · 兒童與嬰兒","q":"嬰兒發燒抽筋時應？","correct":"保護勿受傷，降溫適度，送醫","wrongs":["強按制止抽筋","塞物入咀","用冰水浸浴至發抖"]},{"scope":"extra","topic":"範圍外 · 兒童與嬰兒","q":"兒童氣道異物可見時？","correct":"只在看得見且易取時才取，否則按哽塞程序","wrongs":["盲目用手指深挖","餵固體食物推下","搖晃雙腳倒出"]},{"scope":"extra","topic":"範圍外 · 婦產與其他","q":"分娩現場急救員角色主要是？","correct":"支援、保持清潔、協助呼吸與保溫、求援","wrongs":["施行剖腹產","用力拉扯臍帶","禁止送院"]},{"scope":"extra","topic":"範圍外 · 婦產與其他","q":"初生嬰兒出生後優先？","correct":"保暖、暢通氣道、評估呼吸與膚色","wrongs":["立即餵固體食物","用力拍打至哭才停手不顧氣道","冷水沖激"]},{"scope":"extra","topic":"範圍外 · 婦產與其他","q":"流產／產前出血應？","correct":"視為潛在大出血，休克處理，送院","wrongs":["鼓勵行走回家","腹部大力按壓排出","不需醫療"]},{"scope":"extra","topic":"範圍外 · 婦產與其他","q":"性侵犯傷者處理應？","correct":"安全、隱私、支持、保存證據意識、專業協助","wrongs":["強迫詳細重演過程錄影公佈","著傷者洗澡破壞所有物證後才報案一律","拒絕任何醫療"]},{"scope":"extra","topic":"範圍外 · 心理與其他","q":"傷病者恐慌時急救員應？","correct":"冷靜說明、簡單指示、陪伴支持","wrongs":["大聲責罵","隱瞞所有情況至其更慌","離開不理"]},{"scope":"extra","topic":"範圍外 · 心理與其他","q":"急救後自我照顧包括？","correct":"承認壓力反應，必要時尋求支援","wrongs":["否認任何情緒才專業","用酒精自我治療為唯一法","禁止休息"]},{"scope":"extra","topic":"範圍外 · 心理與其他","q":"紀錄的重要性？","correct":"交接、法律及延續護理參考","wrongs":["完全無必要","只為社交媒體","可事後隨意改寫事實"]},{"scope":"extra","topic":"範圍外 · 生命表徵","q":"成人正常收縮壓大致範圍常被視為約？","correct":"90–140 mmHg（教材／常規參考視乎版本）","wrongs":["60–70 mmHg 為正常收縮壓","180–220 mmHg 為正常","40 mmHg 為正常成人收縮壓"]},{"scope":"extra","topic":"範圍外 · 生命表徵","q":"毛細血管再充盈時間正常約？","correct":"2 秒內","wrongs":["5 秒以上才正常","10 秒內","不需回復即正常"]},{"scope":"extra","topic":"範圍外 · 呼吸","q":"成人潮氣容積大約？","correct":"約 500 ml（參考）","wrongs":["約 50 ml","約 5 L 每次呼吸","約 10 ml"]},{"scope":"extra","topic":"範圍外 · 呼吸","q":"空氣中氧氣約佔？","correct":"21%","wrongs":["16%","35%","78% 氧氣"]},{"scope":"extra","topic":"範圍外 · 呼吸","q":"氮氣在空氣中約佔？","correct":"78%","wrongs":["21%","16%","1%"]},{"scope":"extra","topic":"範圍外 · 場景判斷","q":"現場有火焰與一名人事不省者，你應先？","correct":"評估自身安全，在安全情況下將傷者移離危險或滅火","wrongs":["不理火焰直接長時間留在火場內急救","先打卡拍照","先量血壓"]},{"scope":"extra","topic":"範圍外 · 場景判斷","q":"交通意外車內傷者，汽油洩漏時？","correct":"注意火源與安全，必要時緊急移出","wrongs":["在車內用打火機照明詳細檢查","噴煙助興","禁止移離即使起火"]},{"scope":"extra","topic":"範圍外 · 場景判斷","q":"多人受傷，一人大叫、一人沉默無反應，應優先？","correct":"先評估沉默無反應者（可能更危急）","wrongs":["一定先處理叫得最大聲者","先處理會走路者","隨機選擇"]},{"scope":"extra","topic":"範圍外 · 場景判斷","q":"傷者聲稱頸痛但要求坐起時？","correct":"勸喻減少活動，按疑似頸傷處理","wrongs":["按要求大力扳坐","否定其痛楚","立即扭頸復位"]},{"scope":"extra","topic":"範圍外 · 場景判斷","q":"你獨自一人，傷者無反應無呼吸，附近有 AED？","correct":"按程序召喚救援、取用 AED 並開始 CPR","wrongs":["只找 AED 不做 CPR","只做 CPR 永不呼叫","先離開 30 分鐘買水"]},{"scope":"extra","topic":"範圍外 · 場景判斷","q":"餐廳成人突然不能說話雙手掐喉？","correct":"詢問是否哽塞並按嚴重哽塞程序處理","wrongs":["給碳酸飲料沖","背拍頭部","立即躺下壓胸 30 次不評估"]},{"scope":"extra","topic":"範圍外 · 場景判斷","q":"糖尿病友人出汗顫抖說話含糊，仍能吞嚥？","correct":"給予含糖食物或飲料","wrongs":["注射其胰島素加倍","禁止糖份","只給鹽水"]},{"scope":"extra","topic":"範圍外 · 場景判斷","q":"蜂螫後全身蕁麻疹、氣促？","correct":"當過敏性反應／休克處理，協助腎上腺素，求援","wrongs":["只擦風油精觀察一晚","繼續戶外運動","冰敷舌頭代替求醫"]},{"scope":"extra","topic":"範圍外 · 場景判斷","q":"工地鐵枝插穿大腿仍在位？","correct":"固定異物兩端，止血支持，送院","wrongs":["拔出鐵枝再包紮","鋸斷體內部分","讓傷者行走至診所"]},{"scope":"extra","topic":"範圍外 · 場景判斷","q":"小孩頭撞地後曾昏睡數秒，現清醒哭鬧？","correct":"仍需觀察及建議醫療評估","wrongs":["既然清醒即可劇烈玩耍","打其臉提神","不需任何跟進"]},{"scope":"extra","topic":"範圍外 · CPR 細節","q":"高品質 CPR 中，按壓分數（chest compression fraction）應盡量？","correct":"提高，減少不必要中斷","wrongs":["刻意增加中斷休息","愈低愈好","與按壓質素無關"]},{"scope":"extra","topic":"範圍外 · CPR 細節","q":"兩次吹氣之間中斷壓胸的時間應？","correct":"盡量縮短","wrongs":["愈長愈好方便聊天","固定中斷 1 分鐘","中斷無影響"]},{"scope":"extra","topic":"範圍外 · CPR 細節","q":"成人 CPR 時雙手互扣的目的？","correct":"穩定施力、集中壓力於胸骨","wrongs":["減少壓力","只為美觀","避免回彈"]},{"scope":"extra","topic":"範圍外 · CPR 細節","q":"壓胸時雙肘應？","correct":"伸直鎖緊，垂直下壓","wrongs":["屈曲彈跳施力","左右搖晃下壓","單肘施力於腹部"]},{"scope":"extra","topic":"範圍外 · CPR 細節","q":"傷病者躺在軟床上做 CPR 應？","correct":"移至堅硬平面","wrongs":["繼續在極軟床墊上按","抱起懸空按壓","只按頭部"]},{"scope":"extra","topic":"範圍外 · CPR 細節","q":"孕婦子宮偏移（如後期）有助？","correct":"改善靜脈回流（按培訓／情況）","wrongs":["完全阻斷回流","代替 CPR","禁止任何體位考慮"]},{"scope":"extra","topic":"範圍外 · CPR 細節","q":"使用袋瓣面罩（如有培訓）時應？","correct":"保持密合，看見胸起","wrongs":["漏氣亦可","無需看胸起","全力氣爆吹"]},{"scope":"extra","topic":"範圍外 · CPR 細節","q":"吹氣時見到胸廓無起伏，首先應？","correct":"重新打開氣道再吹","wrongs":["立即放棄","改壓腹部 30 次","加大力度壓喉"]},{"scope":"extra","topic":"範圍外 · CPR 細節","q":"胃脹氣明顯時應注意？","correct":"避免過度通氣，必要時減壓（按培訓）","wrongs":["更大力吹氣","忽略氣道","立即進食"]},{"scope":"extra","topic":"範圍外 · CPR 細節","q":"團隊 CPR 中領導者應？","correct":"分配角色、減少混亂、質素監察","wrongs":["每人各自為政","禁止溝通","只做吹氣不做領導"]},{"scope":"extra","topic":"範圍外 · CPR 細節","q":"小童壓胸可用？","correct":"單掌或雙掌（視體型）","wrongs":["一定用雙腳跟","只可用機械","不可壓胸"]},{"scope":"extra","topic":"範圍外 · CPR 細節","q":"嬰兒兩拇指環繞法用於？","correct":"兩人急救時的嬰兒壓胸（按培訓）","wrongs":["只用於成人","只用於除顫","禁止用於嬰兒"]},{"scope":"extra","topic":"範圍外 · CPR 細節","q":"AED 語音與現場指揮衝突時？","correct":"以 AED 分析及安全指示為優先","wrongs":["忽略 AED 繼續觸碰傷者","拔掉 AED","用水淋電極"]},{"scope":"extra","topic":"範圍外 · CPR 細節","q":"除顫後首要？","correct":"立即恢復壓胸","wrongs":["等待觀察 5 分鐘","立即停止一切","連續电击 10 次無 CPR"]},{"scope":"extra","topic":"範圍外 · CPR 細節","q":"無脈性電氣活動（PEA）時 AED？","correct":"通常不建議电击，應優質 CPR 及找可逆原因","wrongs":["一定連續电击三次","等於 VF 必电击","無需 CPR"]},{"scope":"extra","topic":"範圍外 · CPR 細節","q":"窒息性心搏停止早期重點？","correct":"通氣／氧合與優質 CPR","wrongs":["只做除顫不理通氣","禁止通氣","只包紮"]},{"scope":"extra","topic":"範圍外 · CPR 細節","q":"溺水心搏停止早期特別強調？","correct":"通氣與氧合","wrongs":["禁止吹氣","只抬高雙腳","只冰敷"]},{"scope":"extra","topic":"範圍外 · CPR 細節","q":"CPR 期間家庭成員在場應？","correct":"在安全下可作適當解釋與支持","wrongs":["強制驅離並羞辱","直播傷者隱私","拒絕解釋"]},{"scope":"extra","topic":"範圍外 · CPR 細節","q":"終止 CPR 通常由？","correct":"專業人員按指引決定或出現明顯生命徵象等","wrongs":["旁觀者隨意決定永久終止","傷者親友必須簽署才能開始 CPR","AED 沒電即永不送院"]},{"scope":"extra","topic":"範圍外 · CPR 細節","q":"自動心臟按壓器（如有）使用前需？","correct":"按設備培訓程序操作","wrongs":["無需培訓隨意使用","代替所有人工判斷永不求援","只用於健康人測試"]},{"scope":"extra","topic":"範圍外 · 感染","q":"破傷風風險與哪類傷口較相關？","correct":"沾染泥土的深穿刺傷等","wrongs":["完全清潔的淺表紙割永無風險討論","只有燙傷","只有凍傷"]},{"scope":"extra","topic":"範圍外 · 感染","q":"傷口清洗一般首選？","correct":"清潔清水或生理鹽水","wrongs":["雙氧水反復大力刷洗所有傷口為唯一","泥土敷蓋","牙膏"]},{"scope":"extra","topic":"範圍外 · 感染","q":"動物咬傷後應？","correct":"清洗、控制出血、求醫評估防疫針","wrongs":["只包紮不清洗","用口吸傷口","不必醫療"]},{"scope":"extra","topic":"範圍外 · 感染","q":"人類咬傷危險在於？","correct":"感染風險高","wrongs":["從不感染","比消毒紗布更乾淨","只需香水"]},{"scope":"extra","topic":"範圍外 · 感染","q":"刺傷後數日紅腫擴展、紅線？","correct":"可能淋巴管炎／感染，需就醫","wrongs":["正常癒合不必理","塗色料即可","表示痊癒"]},{"scope":"extra","topic":"範圍外 · 燒傷分級","q":"燒傷「一度」大致？","correct":"表皮發紅疼痛","wrongs":["全層蠟白無痛","炭化","只有水泡一定"]},{"scope":"extra","topic":"範圍外 · 燒傷分級","q":"燒傷「二度」大致？","correct":"常有水泡、劇痛","wrongs":["無痛蠟白全層","只有紅斑無水泡唯一表現","骨骼外露"]},{"scope":"extra","topic":"範圍外 · 燒傷分級","q":"燒傷「三度」大致？","correct":"可深達全層，可呈蠟白／焦黑，痛覺可減退","wrongs":["只有微紅","一定最痛","一週自癒無疤永恆"]},{"scope":"extra","topic":"範圍外 · 燒傷分級","q":"面部燒傷特別危險因？","correct":"可能合併呼吸道燒傷及影響進食呼吸","wrongs":["只影響美觀無其他","比手部更不重要","不必送院"]},{"scope":"extra","topic":"範圍外 · 燒傷分級","q":"手部燒傷影響？","correct":"功能重要，常需專業處理","wrongs":["可忽略","只影響指甲","不必包紮"]},{"scope":"extra","topic":"範圍外 · 燒傷分級","q":"會陰燒傷？","correct":"易感染，需專業護理","wrongs":["最易自癒不理","可用尿液治療","禁止求醫"]},{"scope":"extra","topic":"範圍外 · 燒傷分級","q":"環狀燒傷（circumferential）危險？","correct":"可能影響循環或呼吸","wrongs":["完全無特別","只會痕癢","只需外擦油"]},{"scope":"extra","topic":"範圍外 · 燒傷分級","q":"小面積燒傷送院指徵包括？","correct":"特殊部位、深部、小孩長者、化學電等","wrongs":["任何紅斑都不必評估","只有截肢才送院","自行判斷永不求醫"]},{"scope":"extra","topic":"範圍外 · 休克","q":"休克體位傳統常將雙腳？","correct":"適度抬高（若無禁忌）","wrongs":["高過頭部極限倒立","一定禁止抬高任何情況","只抬高一手"]},{"scope":"extra","topic":"範圍外 · 休克","q":"保暖時應避免？","correct":"直接熱源燙傷皮膚","wrongs":["任何遮蓋","所有衣物","室溫環境"]},{"scope":"extra","topic":"範圍外 · 出血","q":"外出血控制順序一般？","correct":"直接加壓 → 加壓包紮 →（必要時）止血帶等","wrongs":["先止血帶再加壓","先抬高再從不加壓","只觀察"]},{"scope":"extra","topic":"範圍外 · 出血","q":"加壓包紮後肢端循環應？","correct":"定時檢查","wrongs":["永不檢查","愈紫愈好","麻痺表示成功"]},{"scope":"extra","topic":"範圍外 · 出血","q":"頭面部出血傷者清醒宜？","correct":"坐起稍前傾（視傷處）","wrongs":["一律平臥抬腳","俯卧","倒立"]},{"scope":"extra","topic":"範圍外 · 牙外傷","q":"牙齒完全脫落（永久齒）？","correct":"可按指引保存於合適媒介盡快牙科處理","wrongs":["刮淨牙根組織","讓其乾燥數日","丟棄"]},{"scope":"extra","topic":"範圍外 · 異物","q":"化學物入眼沖洗方向？","correct":"由內眼角向外，避免流入健眼","wrongs":["由外向內沖向健眼","兩眼對沖互相污染","不沖只擦"]},{"scope":"extra","topic":"範圍外 · 復原臥式","q":"復原臥式不適用於？","correct":"疑似脊椎受傷需保持仰臥固定者（按情況）","wrongs":["完全清醒可自行保持氣道者有時可不需","無脊椎傷的人事不省有呼吸者","嘔吐風險高的人事不省者"]},{"scope":"extra","topic":"範圍外 · 兒童","q":"檢查反應時幼兒可用？","correct":"輕拍足底或呼叫（按年齡適當刺激）","wrongs":["用力搖頭","拋起接住","冷水灌頂作為首選"]},{"scope":"extra","topic":"範圍外 · 循環","q":"成人脈搏亦可觸診？","correct":"橈動脈等（但無反應檢查循環常按頸動脈／生命表徵指引）","wrongs":["只有眼球動脈","只有毛髮","不可觸診任何動脈"]},{"scope":"extra","topic":"範圍外 · 循環","q":"皮膚濕冷常見於？","correct":"休克","wrongs":["中暑典型乾熱的唯一表現","高燒感染必乾熱","健康運動後永無此象"]},{"scope":"extra","topic":"範圍外 · 循環","q":"口渴可見於？","correct":"失血、脫水","wrongs":["只會水中毒","只會過量飲水後","與體液無關"]},{"scope":"extra","topic":"範圍外 · 循環","q":"不安、焦慮可為？","correct":"缺氧或休克早期表現","wrongs":["一定只是性格問題","表示傷勢極輕可回家","禁止觀察"]},{"scope":"extra","topic":"範圍外 · CPR","q":"心搏停止後腦損傷風險隨時間？","correct":"迅速增加","wrongs":["完全不變","自動下降","只在一小時後才開始"]},{"scope":"extra","topic":"範圍外 · CPR","q":"公共場所 CPR 應注意？","correct":"安全、召喚、盡早開始、找 AED","wrongs":["怕旁觀而不做","先清場半小時","禁止使用 AED"]},{"scope":"extra","topic":"範圍外 · CPR","q":"口面受傷嚴重時人工呼吸？","correct":"可考慮替代方法／器材或重點壓胸（按培訓與情況）","wrongs":["必須強行口對口不顧安全","完全放棄循環支持","只包紮面部不做生命支持"]},{"scope":"extra","topic":"範圍外 · 氣道","q":"頸部受傷暢通氣道可用？","correct":"下顎推前法（jaw thrust）若培訓許可","wrongs":["用力扭頸","腹部擠壓","禁止任何氣道處理"]},{"scope":"extra","topic":"範圍外 · 呼吸","q":"痰多傷病者應？","correct":"容許咳出，注意體位引流與氣道","wrongs":["禁止咳嗽","立即平臥低頭強制","塞住口腔"]},{"scope":"extra","topic":"範圍外 · 呼吸","q":"喘息（wheeze）常見於？","correct":"哮喘等下呼吸道問題","wrongs":["完全健康的唯一正常音","只會骨折","只會中耳炎"]},{"scope":"extra","topic":"範圍外 · 呼吸","q":"喉喘鳴（stridor）提示？","correct":"上呼吸道部分梗阻，情況可危急","wrongs":["腸胃正常音","肌肉扭傷","皮膚病"]},{"scope":"extra","topic":"範圍外 · 呼吸","q":"呼吸過慢可致？","correct":"缺氧及二氧化碳潴留","wrongs":["氧氣過剩必然","即時增高智力","無影響"]},{"scope":"extra","topic":"範圍外 · 呼吸","q":"呼吸過快可致？","correct":"二氧化碳過低等不適","wrongs":["必然改善所有哮喘","代替藥物","無任何不適可能"]},{"scope":"extra","topic":"範圍外 · 心臟","q":"胸痛放射至下頜手臂應警惕？","correct":"心血管急症","wrongs":["只會牙痛","只會關節炎","不必理睬"]},{"scope":"extra","topic":"範圍外 · 心臟","q":"服用偉哥類藥物者用脷底丸？","correct":"可能有危險交互，需注意（按醫療指引）","wrongs":["完全無交互從來","可加倍使用","可代替 AED"]},{"scope":"extra","topic":"範圍外 · 心臟","q":"心絞痛超過既定時間不緩解應？","correct":"當作可能心臟病發處理並求援","wrongs":["再等數小時","劇烈運動測試","自行加倍無上限用藥"]},{"scope":"extra","topic":"範圍外 · 心臟","q":"主動脈瘤破裂可致？","correct":"突發劇痛、休克、危及生命","wrongs":["只會輕微皮膚痕","慢性鼻塞","無痛性腳氣"]},{"scope":"extra","topic":"範圍外 · 循環","q":"深層靜脈血栓危險併發症？","correct":"肺栓塞","wrongs":["只有皮膚美白","只有食慾增","骨折自動復位"]},{"scope":"extra","topic":"範圍外 · 循環","q":"肺栓塞可表現？","correct":"突發氣促、胸痛、咯血等","wrongs":["只會腳趾甲變長","只會脫髮","完全無呼吸症狀可能被排除永遠"]},{"scope":"extra","topic":"範圍外 · 出血","q":"靜脈曲張出血時？","correct":"抬高、加壓","wrongs":["下垂傷肢甩動","熱敷擴張血管","刺破更多血管"]},{"scope":"extra","topic":"範圍外 · 出血","q":"痔瘡出血現場？","correct":"安撫、衛生墊承托、求醫如大量","wrongs":["現場手術切除","注入腐蝕劑","禁止求醫"]},{"scope":"extra","topic":"範圍外 · 出血","q":"陰道出血非懷孕？","correct":"評估出血量、休克徵象、求醫","wrongs":["一律正常不理","腹部大力按壓","灌洗消毒劑"]},{"scope":"extra","topic":"範圍外 · 出血","q":"咯血與嘔血分別？","correct":"咯血多帶泡沫鮮色與咳嗽；嘔血多混食物呈咖啡渣樣","wrongs":["完全無法描述任何分別","咯血一定黑色","嘔血一定鮮泡沫"]},{"scope":"extra","topic":"範圍外 · 出血","q":"黑便可能提示？","correct":"上消化道出血","wrongs":["只會吃太多菜","只會便秘無出血可能","骨折"]},{"scope":"extra","topic":"範圍外 · 創傷","q":"脾破裂常見於？","correct":"左上腹鈍傷，可延遲出血","wrongs":["只會右手骨折","只會頭皮傷","無腹部相關"]},{"scope":"extra","topic":"範圍外 · 創傷","q":"肝破裂常見於？","correct":"右上腹鈍傷","wrongs":["只會左踝扭傷","只會鼻塞","皮膚癬"]},{"scope":"extra","topic":"範圍外 · 創傷","q":"腎創傷可有？","correct":"血尿、腰痛","wrongs":["只會耳鳴","只會脫髮","無尿色改變可能被永遠排除"]},{"scope":"extra","topic":"範圍外 · 創傷","q":"膀胱創傷注意？","correct":"骨盆傷相關、血尿、少尿","wrongs":["只會皮膚病","只會近視","無泌尿症狀可能"]},{"scope":"extra","topic":"範圍外 · 五官","q":"眼球穿通傷？","correct":"雙側眼遮蓋保護、勿壓、送院","wrongs":["用力按壓止血","取出眼內容物","自行滴不明藥水"]},{"scope":"extra","topic":"範圍外 · 五官","q":"鼻骨骨折常見？","correct":"腫痛變形、出血","wrongs":["無痛無腫","只有腳痛","必然腦脊液漏唯一"]},{"scope":"extra","topic":"範圍外 · 五官","q":"下頜骨折可致？","correct":"氣道風險、咬合不正、流涎","wrongs":["只會改善發音","無氣道影響","不必承托"]},{"scope":"extra","topic":"範圍外 · 五官","q":"牙齒咬合錯亂提示？","correct":"可能頜骨骨折","wrongs":["必然正常","只會胃病","皮膚病"]},{"scope":"extra","topic":"範圍外 · 五官","q":"舌外傷出血多？","correct":"直接加壓、注意氣道","wrongs":["縫針現場","不加壓","拉舌測試"]},{"scope":"extra","topic":"範圍外 · 五官","q":"喉外傷出現聲音改變？","correct":"警惕氣道梗阻，少搬動，送院","wrongs":["鼓勵說話測試","按壓喉結復位","餵食"]},{"scope":"extra","topic":"範圍外 · 胸腹","q":"肋骨傷後腹脹呼吸難？","correct":"可能合併腹內傷或氣胸等，需全面評估","wrongs":["一定只是飽食","只會便秘","不需送院"]},{"scope":"extra","topic":"範圍外 · 胸腹","q":"方向盤撞擊胸腹？","correct":"警惕心肺腹內臟損傷","wrongs":["只會方向盤壞","無內傷可能","只需換車"]},{"scope":"extra","topic":"範圍外 · 墜落","q":"高處墮下雙足着地？","correct":"警惕足踝、脊椎、骨盆傷","wrongs":["只會鞋壞","無上身傳導傷可能","立即跑步"]},{"scope":"extra","topic":"範圍外 · 墜落","q":"高處墮下臀部着地？","correct":"警惕骨盆、脊椎傷","wrongs":["無風險","只會衣髒","可立即坐長途車"]},{"scope":"extra","topic":"範圍外 · 特殊創傷","q":"爆震傷（blast）？","correct":"可有原發壓力傷及繼發創傷，需全面檢查","wrongs":["只會耳舒服","無內傷","現場放電療"]},{"scope":"extra","topic":"範圍外 · 特殊創傷","q":"擠壓後解除重物突然惡化？","correct":"可能毒素入血、心律失常等","wrongs":["表示完全康復","只會開心","不需醫療"]},{"scope":"extra","topic":"範圍外 · 特殊創傷","q":"筋膜室症候群徵象？","correct":"劇痛、感覺異常、肢端循環差等","wrongs":["完全無痛更舒適","只會發癢","按摩即癒"]},{"scope":"extra","topic":"範圍外 · 特殊創傷","q":"截肢殘端處理？","correct":"直接加壓止血、包紮","wrongs":["用繩隨意長期勒止不查時間","浸消毒酒精鍋煮","塗糖"]},{"scope":"extra","topic":"範圍外 · 特殊創傷","q":"斷指保存溫度？","correct":"冷卻但不直接接觸冰块","wrongs":["放入冷凍庫結凍固體","常溫風乾數日","微波加熱"]},{"scope":"extra","topic":"範圍外 · 燒傷","q":"化學粉未沖水前？","correct":"先掃去乾粉再沖（一般原則）","wrongs":["先少量水變成糊狀塗抹","用手大力擦入皮內","用油封住"]},{"scope":"extra","topic":"範圍外 · 燒傷","q":"生石灰燒傷？","correct":"先除去乾顆粒再沖水（注意反應）","wrongs":["先大量水直接激起劇烈反應不評估","用油封","用酸中和皮膚上"]},{"scope":"extra","topic":"範圍外 · 燒傷","q":"磷燒傷特殊？","correct":"需特殊處理防繼續燃燒，專業處理","wrongs":["當普通擦傷","火上加油","摩擦生熱"]},{"scope":"extra","topic":"範圍外 · 特殊","q":"輻射污染傷者？","correct":"先去污／按災難程序，保護救援者","wrongs":["先擁抱安慰再無防護接觸大量污染物","忽略放射標誌","帶回社區散布"]},{"scope":"extra","topic":"範圍外 · 特殊","q":"有害物質事故原則？","correct":"隔離、通知專業、上風上坡位置","wrongs":["進入毒區無防護救人至雙方倒下","抽煙靠近化學品","用水盲目混合未知化學品"]},{"scope":"extra","topic":"範圍外 · 評估","q":"評估循環可用？","correct":"膚色、溫度、脈搏、毛細血管再充盈等","wrongs":["只問星座","只看髮型","只量身高"]},{"scope":"extra","topic":"範圍外 · 評估","q":"詳細檢查應遵循？","correct":"頭至趾有系統進行","wrongs":["無次序亂查","只查主訴一處永不全面","先查口袋財物"]},{"scope":"extra","topic":"範圍外 · 評估","q":"AMPLE 病歷中 A 常指？","correct":"Allergy 過敏","wrongs":["Age only","Address only","Attitude"]},{"scope":"extra","topic":"範圍外 · 評估","q":"AMPLE 中 M 常指？","correct":"Medication 藥物","wrongs":["Music","Memory only","Mobility only"]},{"scope":"extra","topic":"範圍外 · 評估","q":"AMPLE 中 P 常指？","correct":"Past history 過往病歷","wrongs":["Pain score only","Pulse only","Police"]},{"scope":"extra","topic":"範圍外 · 評估","q":"AMPLE 中 L 常指？","correct":"Last meal 最後進食","wrongs":["Leg length","Lung only","Language"]},{"scope":"extra","topic":"範圍外 · 評估","q":"AMPLE 中 E 常指？","correct":"Event 事發經過","wrongs":["Exercise only","Eye color","Email"]},{"scope":"extra","topic":"範圍外 · 評估","q":"主訴（chief complaint）是？","correct":"傷病者最主要不適或問題","wrongs":["旁觀者閒聊","保險公司要求","天氣報告"]},{"scope":"extra","topic":"範圍外 · 評估","q":"生命表徵趨勢比單次數值？","correct":"往往更有意義","wrongs":["完全無用","只看一次即可永不复查","可忽略惡化趨勢"]},{"scope":"extra","topic":"範圍外 · 評估","q":"重複評估的原因？","correct":"傷勢可迅速變化","wrongs":["浪費時間無好處","只為填表","法律禁止复查"]},{"scope":"extra","topic":"範圍外 · 氣道","q":"氣道有聲（gurgling）提示？","correct":"可能有液體，需體位／吸引（如有）","wrongs":["氣道完全理想","正常睡眠音","只需包紮四肢"]},{"scope":"extra","topic":"範圍外 · 呼吸","q":"鼻翼搧動見於？","correct":"呼吸困難（尤其小童）","wrongs":["完全健康唯一標誌","只會耳病","骨折特有"]},{"scope":"extra","topic":"範圍外 · 呼吸","q":"三凹徵提示？","correct":"用力呼吸／梗阻","wrongs":["消化不良","皮膚病","正常安靜呼吸"]},{"scope":"extra","topic":"範圍外 · 呼吸","q":"奇異呼吸見於？","correct":"胸部陷傷等","wrongs":["健康運動員唯一正常","只會腹痛","中耳炎"]},{"scope":"extra","topic":"範圍外 · 呼吸","q":"鎖骨上窩凹陷呼吸？","correct":"呼吸費力","wrongs":["心情愉快","睡眠充足","飲食過量唯一"]},{"scope":"extra","topic":"範圍外 · 呼吸","q":"單側胸廓起伏減弱？","correct":"可能氣胸、血胸或堵塞等","wrongs":["一定正常","只會皮膚病","表示更健康"]},{"scope":"extra","topic":"範圍外 · 循環","q":"頸靜脈怒張可見於？","correct":"心衰、張力性氣胸等","wrongs":["只會缺水","只會健康休眠","骨折特有無例外"]},{"scope":"extra","topic":"範圍外 · 循環","q":"心包填塞古典徵象包括？","correct":"低血壓、心音遙遠、頸靜脈怒張等（參考）","wrongs":["高燒唯一","皮膚癬","只有喜悅感"]},{"scope":"extra","topic":"範圍外 · 循環","q":"脈壓變窄可見於？","correct":"某些休克或心包填塞等","wrongs":["永遠表示健康","只會高燒","脫髮"]},{"scope":"extra","topic":"範圍外 · 循環","q":"奇脈相關於？","correct":"某些呼吸／心包情況（進階）","wrongs":["只有腳氣","只有近視","正常跑步必有且無意義"]},{"scope":"extra","topic":"範圍外 · 評估","q":"現場評估「看」包括？","correct":"危險、傷病人數、機制等","wrongs":["只看天氣","只看時間","只看車輛顏色"]},{"scope":"extra","topic":"範圍外 · 評估","q":"現場評估「聽」包括？","correct":"爆炸聲、呼救、洩漏聲等","wrongs":["只聽音樂","只聽廣告","只聽心跳用肉耳隔空"]},{"scope":"extra","topic":"範圍外 · 評估","q":"機制（MOI）有助？","correct":"推測可能隱藏傷勢","wrongs":["取代身體檢查","決定保險費","取代求援"]},{"scope":"extra","topic":"範圍外 · 評估","q":"高能量創傷後即使外觀輕微？","correct":"仍需提高警覺全面評估","wrongs":["可當無事先回家","禁止送院","只需膠布"]},{"scope":"extra","topic":"範圍外 · 創傷","q":"安全帽移除原則？","correct":"氣道／CPR 需要或無法維持氣道時才考慮，並保護頸椎","wrongs":["一律立即拋擲安全帽","永不可移除即使無呼吸","拉扯下頜不管頸椎"]},{"scope":"extra","topic":"範圍外 · 創傷","q":"摩托車意外常見傷？","correct":"頭頸、肢體、骨盆等多發傷","wrongs":["只會衣物破損","從不骨折","只會輕擦"]},{"scope":"extra","topic":"範圍外 · 創傷","q":"安全带勒痕提示？","correct":"可能內臟或胸部損傷","wrongs":["只會皮膚黑一點無意義","表示完全安全","不必檢查腹部"]},{"scope":"extra","topic":"範圍外 · 創傷","q":"方向盤變形提示？","correct":"駕駛者可能胸腹重創","wrongs":["只是車壞","無臨床意義","只需換軚盤"]},{"scope":"extra","topic":"範圍外 · 創傷","q":"擋風玻璃星狀破裂（bull's eye）？","correct":"可能頭部撞擊傷","wrongs":["只會玻璃貴","無頭傷風險","只需清潔玻璃"]},{"scope":"extra","topic":"範圍外 · 創傷","q":"從車內救出優先？","correct":"氣道呼吸循環與脊柱保護之間取平衡，按培訓","wrongs":["不顧氣道先拆車半小時","先拍照再救人","拉頭髮拖出"]},{"scope":"extra","topic":"範圍外 · 燒傷","q":"火焰燒傷面積估計可用？","correct":"九法則或手掌法則","wrongs":["只問痛分","只量體重","擲骰子"]},{"scope":"extra","topic":"範圍外 · 燒傷","q":"小童燒傷面積估計？","correct":"頭面部比例較成人大，不可硬套成人九法則","wrongs":["與成人完全相同比例","只算四肢","不必估計"]},{"scope":"extra","topic":"範圍外 · 燒傷","q":"燒傷輸液是？","correct":"醫院／專業處理範圍，現場重點冷卻、保暖、送院","wrongs":["現場隨意大量灌不明液體靜脈","禁止送院自行喝汽水即可","用咸水淋傷口代替冷卻"]},{"scope":"extra","topic":"範圍外 · 燒傷","q":"電流通過身體路徑重要因？","correct":"可估計可能受損器官","wrongs":["完全無關","只影響髮型","只影響衣物"]},{"scope":"extra","topic":"範圍外 · 特殊","q":"雷擊傷者可有？","correct":"多系統損傷，優先 CPR 如需要","wrongs":["一定即死無法救","只會輕微耳鳴永不危及生命","禁止觸碰傷者永久"]},{"scope":"extra","topic":"範圍外 · 特殊","q":"雪盲是？","correct":"紫外線引致的眼部燒傷樣損傷","wrongs":["普通近視","細菌性結膜炎唯一","骨折"]},{"scope":"extra","topic":"範圍外 · 特殊","q":"雪盲處理？","correct":"離開光源、遮光、冷敷、求醫","wrongs":["繼續盯雪地","用刀刮角膜","滴不明藥水加深傷"]},{"scope":"extra","topic":"範圍外 · 體溫","q":"熱射病另一稱呼常指？","correct":"中暑（heat stroke）嚴重型","wrongs":["普通傷風","骨折","扭傷"]},{"scope":"extra","topic":"範圍外 · 體溫","q":"熱衰竭英語常稱？","correct":"Heat exhaustion","wrongs":["Heat stroke 完全同一永不區分","Frostbite","Hypothermia only"]},{"scope":"extra","topic":"範圍外 · 體溫","q":"體溫過低英語？","correct":"Hypothermia","wrongs":["Hyperthermia only","Hypertension","Hypoglycemia only"]},{"scope":"extra","topic":"範圍外 · 體溫","q":"中暑英語？","correct":"Heat stroke","wrongs":["Heat cramp only","Frostnip","Drowning"]}];
+
+    /** Active bank depends on toggle */
+    function getActiveBank() {
+      const extraOn = document.getElementById("toggleExtra")?.checked;
+      return extraOn ? CORE_BANK.concat(EXTRA_BANK) : CORE_BANK.slice();
+    }
+
+    const PASS_MARK = 18;
+    const QUIZ_SIZE = 30;
+
+    let quiz = []; // { id, topic, q, options:[{text, correct}], answerIndex }
+    let submitted = false;
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = (Math.random() * (i + 1)) | 0;
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildQuiz() {
+      submitted = false;
+      const pool = getActiveBank();
+      updateBankChip(pool.length);
+      const picked = shuffle(pool).slice(0, Math.min(QUIZ_SIZE, pool.length));
+      quiz = picked.map((item, idx) => {
+        const opts = shuffle([
+          { text: item.correct, correct: true },
+          ...item.wrongs.map((w) => ({ text: w, correct: false })),
+        ]);
+        return {
+          id: idx,
+          scope: item.scope || "core",
+          topic: item.topic,
+          q: item.q,
+          options: opts,
+          selected: null,
+        };
+      });
+      renderQuiz();
+      updateProgress();
+      document.getElementById("resultBox").classList.remove("show");
+      document.getElementById("submitRow").style.display = "flex";
+      document.getElementById("statusText").textContent = "請選擇每題答案，完成後提交。";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuiz(reviewMode = false) {
+      const root = document.getElementById("quiz");
+      root.innerHTML = "";
+
+      quiz.forEach((item, qi) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.dataset.qi = String(qi);
+
+        if (reviewMode) {
+          const ok =
+            item.selected != null && item.options[item.selected].correct;
+          card.classList.add(ok ? "correct" : "wrong");
+        }
+
+        const letters = ["A", "B", "C", "D"];
+        let optsHtml = item.options
+          .map((opt, oi) => {
+            let cls = "opt";
+            if (!reviewMode && item.selected === oi) cls += " selected";
+            if (reviewMode) {
+              if (opt.correct) cls += " reveal-correct";
+              else if (item.selected === oi && !opt.correct) cls += " reveal-wrong";
+            }
+            const checked = item.selected === oi ? "checked" : "";
+            const disabled = reviewMode ? "disabled" : "";
+            return `
+              <label class="${cls}">
+                <input type="radio" name="q${qi}" value="${oi}" ${checked} ${disabled} />
+                <span><strong>${letters[oi]}.</strong> ${escapeHtml(opt.text)}</span>
+              </label>`;
+          })
+          .join("");
+
+        let feedback = "";
+        if (reviewMode) {
+          const correctText = item.options.find((o) => o.correct).text;
+          if (item.selected == null) {
+            feedback = `<div class="feedback"><strong class="bad">未作答。</strong> 正確答案：${escapeHtml(correctText)}</div>`;
+          } else if (item.options[item.selected].correct) {
+            feedback = `<div class="feedback"><strong class="ok">答對。</strong></div>`;
+          } else {
+            feedback = `<div class="feedback"><strong class="bad">答錯。</strong> 正確答案：${escapeHtml(correctText)}</div>`;
+          }
+        }
+
+        card.innerHTML = `
+          <div class="q-num">第 ${qi + 1} 題</div>
+          <div class="q-topic">${escapeHtml(item.topic)}${item.scope === "extra" ? ' <span class="tag-extra">範圍外</span>' : ' <span class="tag-core">核心</span>'}</div>
+          <div class="q-text">${escapeHtml(item.q)}</div>
+          <div class="options">${optsHtml}</div>
+          ${feedback}
+        `;
+
+        if (!reviewMode) {
+          card.querySelectorAll("input[type=radio]").forEach((input) => {
+            input.addEventListener("change", () => {
+              item.selected = Number(input.value);
+              card.querySelectorAll(".opt").forEach((el) => el.classList.remove("selected"));
+              input.closest(".opt").classList.add("selected");
+              updateProgress();
+            });
+          });
+        }
+
+        root.appendChild(card);
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateProgress() {
+      const answered = quiz.filter((q) => q.selected != null).length;
+      const total = quiz.length || QUIZ_SIZE;
+      document.getElementById("answeredChip").textContent = `已作答 ${answered}/${total}`;
+      document.getElementById("progressFill").style.width = `${(answered / total) * 100}%`;
+    }
+
+    function submitQuiz() {
+      if (submitted) return;
+      const unanswered = quiz.filter((q) => q.selected == null).length;
+      if (unanswered > 0) {
+        const ok = confirm(`尚有 ${unanswered} 題未作答，確定提交？`);
+        if (!ok) return;
+      }
+
+      let correct = 0;
+      quiz.forEach((item) => {
+        if (item.selected != null && item.options[item.selected].correct) correct++;
+      });
+
+      submitted = true;
+      const pass = correct >= PASS_MARK;
+      const box = document.getElementById("resultBox");
+      box.classList.add("show");
+      const scoreEl = document.getElementById("scoreNum");
+      scoreEl.textContent = `${correct}/${quiz.length}`;
+      scoreEl.className = "score " + (pass ? "pass" : "fail");
+      document.getElementById("verdict").textContent = pass
+        ? "合格（練習標準）"
+        : "未達合格線（練習標準）";
+      document.getElementById("scoreDetail").textContent =
+        `答對 ${correct} 題，答錯／未答 ${quiz.length - correct} 題。參考合格：${PASS_MARK}/${quiz.length}（60%）。`;
+      document.getElementById("statusText").textContent = "已提交。可查看下方詳情或再做一卷。";
+      document.getElementById("submitRow").style.display = "none";
+
+      renderQuiz(true);
+      box.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function clearSelections() {
+      if (submitted) return;
+      quiz.forEach((q) => (q.selected = null));
+      renderQuiz(false);
+      updateProgress();
+    }
+
+    document.getElementById("btnSubmit").addEventListener("click", submitQuiz);
+    document.getElementById("btnClear").addEventListener("click", clearSelections);
+    document.getElementById("btnNew").addEventListener("click", () => {
+      if (!submitted && quiz.some((q) => q.selected != null)) {
+        if (!confirm("目前進度會清除，確定換一組題目？")) return;
+      }
+      buildQuiz();
+    });
+    document.getElementById("btnRetry").addEventListener("click", buildQuiz);
+    document.getElementById("btnReview").addEventListener("click", () => {
+      document.getElementById("quiz").scrollIntoView({ behavior: "smooth" });
+    });
+
+
+    function updateBankChip(n) {
+      const el = document.getElementById("bankChip");
+      if (el) {
+        const extraOn = document.getElementById("toggleExtra")?.checked;
+        el.textContent = extraOn
+          ? `題庫 ${n}（核心+範圍外）`
+          : `題庫 ${n}（僅溫習頁核心）`;
+      }
+    }
+
+    document.getElementById("toggleExtra")?.addEventListener("change", () => {
+      if (!submitted && quiz.some((q) => q.selected != null)) {
+        if (!confirm("切換範圍會重新出卷，目前作答會清除。繼續？")) {
+          document.getElementById("toggleExtra").checked =
+            !document.getElementById("toggleExtra").checked;
+          return;
+        }
+      }
+      buildQuiz();
+    });
+
+    buildQuiz();
+  </script>
+</body>
+</html>
