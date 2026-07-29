@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【教學 DEMO】假中毒畫面 — 唔係真病毒</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", "Microsoft JhengHei", sans-serif;
+      background: #0a1628;
+      color: #fff;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* —— 開始畫面（未進入 demo）—— */
+    #gate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: linear-gradient(160deg, #0f172a, #1e3a5f);
+    }
+
+    .gate-card {
+      max-width: 480px;
+      background: #fff;
+      color: #1e293b;
+      border-radius: 16px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+
+    .gate-card h1 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: #0f766e;
+    }
+
+    .gate-card p {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #475569;
+      margin-bottom: 10px;
+    }
+
+    .gate-card ul {
+      margin: 12px 0 18px 1.2em;
+      color: #64748b;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .gate-card button {
+      width: 100%;
+      border: none;
+      background: #0f766e;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .gate-card button:hover { background: #0d9488; }
+
+    .gate-card .warn {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: #b45309;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    /* —— Demo 全螢幕 —— */
+    #demo {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #0078d4;
+      z-index: 1;
+    }
+
+    #demo.active { display: block; }
+
+    .demo-banner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: #fbbf24;
+      color: #78350f;
+      text-align: center;
+      font-weight: 800;
+      font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+      padding: 10px 12px;
+      letter-spacing: 0.02em;
+      border-bottom: 3px solid #f59e0b;
+    }
+
+    .demo-banner small {
+      display: block;
+      font-weight: 600;
+      font-size: 0.75rem;
+      margin-top: 2px;
+      opacity: 0.9;
+    }
+
+    .bsod-ish {
+      padding: 80px 8vw 40px;
+      max-width: 900px;
+    }
+
+    .bsod-ish h2 {
+      font-size: clamp(1.4rem, 4vw, 2.2rem);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .bsod-ish p {
+      font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+      line-height: 1.5;
+      opacity: 0.95;
+      margin-bottom: 12px;
+    }
+
+    .fake-win {
+      margin-top: 28px;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      border-radius: 8px;
+      overflow: hidden;
+      max-width: 520px;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+    }
+
+    .fake-titlebar {
+      background: #2d2d2d;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .fake-titlebar .dots span {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-left: 6px;
+      background: #555;
+    }
+
+    .fake-body {
+      padding: 20px;
+      background: #202020;
+    }
+
+    .shield {
+      width: 48px;
+      height: 48px;
+      background: #e81123;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    .fake-body h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: #f3f3f3;
+    }
+
+    .fake-body .scan {
+      color: #aaa;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .bar {
+      height: 6px;
+      background: #333;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .bar > i {
+      display: block;
+      height: 100%;
+      width: 15%;
+      background: #e81123;
+      animation: load 2.5s ease-in-out infinite;
+    }
+
+    @keyframes load {
+      0% { width: 10%; }
+      50% { width: 78%; }
+      100% { width: 15%; }
+    }
+
+    .countdown {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #ff6b6b;
+      margin: 8px 0 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fake-btn {
+      background: #e81123;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .fake-btn.secondary {
+      background: #404040;
+      margin-left: 8px;
+    }
+
+    /* 假對話框層 */
+    #modals {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .modal {
+      pointer-events: auto;
+      position: absolute;
+      width: min(360px, 92vw);
+      background: #fff;
+      color: #1e293b;
+      border-radius: 8px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+      overflow: hidden;
+      animation: pop 0.25s ease;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-head {
+      background: #f1f5f9;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .modal-head .x {
+      color: #94a3b8;
+      cursor: not-allowed;
+      user-select: none;
+    }
+
+    .modal-body {
+      padding: 16px 14px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .modal-foot {
+      padding: 10px 14px 14px;
+      text-align: right;
+    }
+
+    .modal-foot button {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      padding: 6px 14px;
+      border-radius: 4px;
+      font: inherit;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+
+    .modal-foot button.primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+    }
+
+    /* 真實離開（教學用） */
+    #escape {
+      display: none;
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      background: rgba(15, 23, 42, 0.92);
+      color: #e2e8f0;
+      border: 2px solid #22c55e;
+      border-radius: 12px;
+      padding: 12px 18px;
+      max-width: 92vw;
+      text-align: center;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+
+    #escape strong { color: #4ade80; }
+
+    #escape button {
+      margin-top: 8px;
+      border: none;
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 800;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .beep-note {
+      margin-top: 20px;
+      font-size: 0.85rem;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <!-- 開始前說明：避免誤用 -->
+  <div id="gate">
+    <div class="gate-card">
+      <h1>假中毒畫面 · 教學 DEMO</h1>
+      <p>
+        呢個檔案用嚟示範：詐騙網站可以 <strong>全螢幕 + 假 Windows 樣 + 關唔到嘅對話框</strong>，
+        令唔識嘅人以為 Defender／系統壞咗。
+      </p>
+      <p><strong>本質係普通網頁</strong>，唔係病毒，亦唔係真 Windows 安全中心。</p>
+      <ul>
+        <li>入去之後會試全螢幕、倒數、彈幾個「關唔到」嘅假視窗</li>
+        <li>畫面會寫明係 DEMO</li>
+        <li>真正離開：撳畫面最底綠色「結束教學」／或鍵盤 <strong>Esc</strong>／或關瀏覽器分頁</li>
+      </ul>
+      <button type="button" id="btnStart">我明白，開始示範</button>
+      <div class="warn">
+        只用嚟教屋企人／同事。唔好改名、唔好用作真詐騙、唔好除去 DEMO 字樣。
+      </div>
+    </div>
+  </div>
+
+  <div id="demo" aria-hidden="true">
+    <div class="demo-banner">
+      【教學 DEMO · 唔係真病毒 · 唔係 Windows Defender】
+      <small>真實詐騙頁多數唔會寫呢行——但技術上一樣：用網頁嚇你</small>
+    </div>
+
+    <div class="bsod-ish">
+      <h2>⚠️ 系統安全警告</h2>
+      <p>（假）你的電腦已偵測到惡意軟件活動。Windows Defender 無法清除威脅。</p>
+      <p>（假）請立即致電：<strong>+852-0000-0000</strong>（示範號碼，唔好打）</p>
+      <p class="beep-note">真實詐騙會播大聲警報——呢個 DEMO 預設靜音，避免嚇親人。</p>
+
+      <div class="fake-win">
+        <div class="fake-titlebar">
+          <span>Windows Security</span>
+          <span class="dots"><span></span><span></span><span></span></span>
+        </div>
+        <div class="fake-body">
+          <div class="shield">!</div>
+          <h3>嚴重：發現病毒（假）</h3>
+          <p class="scan">正在掃描… Trojan.Generic.DEMO / 5 個威脅</p>
+          <div class="bar"><i></i></div>
+          <div>系統將於下列時間後鎖定（假倒數）：</div>
+          <div class="countdown" id="cd">01:00</div>
+          <button type="button" class="fake-btn" id="btnCall">立即致電支援（假掣）</button>
+          <button type="button" class="fake-btn secondary" id="btnIgnore">忽略（其實關唔到）</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modals"></div>
+
+  <div id="escape">
+    <div>
+      <strong>點樣「逃出」呢類假頁？</strong><br />
+      真・系統鎖機唔會因為關瀏覽器就消失。<br />
+      呢度：撳下面掣、或鍵盤 <strong>Esc</strong>、或直接關呢個分頁（Ctrl+W / 撳 X）。
+    </div>
+    <button type="button" id="btnEnd">結束教學 · 離開全螢幕</button>
+  </div>
+
+  <script>
+    /**
+     * EDUCATIONAL DEMO ONLY — not malware.
+     * Shows how a webpage can mimic scary "Windows Defender" UI.
+     */
+    const gate = document.getElementById("gate");
+    const demo = document.getElementById("demo");
+    const modals = document.getElementById("modals");
+    const escapePanel = document.getElementById("escape");
+    const cdEl = document.getElementById("cd");
+
+    let seconds = 60;
+    let timer = null;
+    let modalTimer = null;
+    let modalCount = 0;
+    const maxModals = 5;
+
+    function beepOnce() {
+      // Optional soft beep — short, quiet; comment out if too much
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.connect(g);
+        g.connect(ctx.destination);
+        o.frequency.value = 880;
+        g.gain.value = 0.03;
+        o.start();
+        setTimeout(() => {
+          o.stop();
+          ctx.close();
+        }, 120);
+      } catch (_) {}
+    }
+
+    function enterFullscreen() {
+      const el = document.documentElement;
+      const req =
+        el.requestFullscreen ||
+        el.webkitRequestFullscreen ||
+        el.msRequestFullscreen;
+      if (req) {
+        req.call(el).catch(() => {
+          /* user denied — demo still works without FS */
+        });
+      }
+    }
+
+    function exitFullscreen() {
+      const exit =
+        document.exitFullscreen ||
+        document.webkitExitFullscreen ||
+        document.msExitFullscreen;
+      if (exit && document.fullscreenElement) {
+        exit.call(document).catch(() => {});
+      }
+    }
+
+    function spawnModal() {
+      if (modalCount >= maxModals) return;
+      modalCount++;
+      const m = document.createElement("div");
+      m.className = "modal";
+      const left = 8 + Math.random() * 45;
+      const top = 15 + Math.random() * 40;
+      m.style.left = left + "vw";
+      m.style.top = top + "vh";
+      m.style.zIndex = String(50 + modalCount);
+
+      const texts = [
+        "（假）無法關閉：威脅仍在執行。",
+        "（假）您的銀行資料可能已外洩。",
+        "（假）請勿關機，否則資料將永久刪除。",
+        "（假）Windows Defender 已被停用。",
+        "（假）請立即致電螢幕上的支援熱線。",
+      ];
+
+      m.innerHTML = `
+        <div class="modal-head">
+          <span>Windows Security · 警告</span>
+          <span class="x" title="示範：好多假頁嘅 X 係假嘅">✕</span>
+        </div>
+        <div class="modal-body">${texts[(modalCount - 1) % texts.length]}
+          <br /><br /><em style="color:#64748b;font-size:0.8rem">DEMO：呢個「視窗」係 HTML，唔係系統彈窗。</em>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="noop">取消</button>
+          <button type="button" class="primary noop">確定致電</button>
+        </div>
+      `;
+
+      // 「關唔到」：撳掣只會再彈多一個或 beep
+      m.querySelectorAll(".noop, .x").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          beepOnce();
+          if (modalCount < maxModals) spawnModal();
+        });
+      });
+
+      modals.appendChild(m);
+    }
+
+    function tick() {
+      seconds--;
+      if (seconds < 0) seconds = 59;
+      const m = String(Math.floor(seconds / 60)).padStart(2, "0");
+      const s = String(seconds % 60).padStart(2, "0");
+      cdEl.textContent = `${m}:${s}`;
+    }
+
+    function startDemo() {
+      gate.style.display = "none";
+      demo.classList.add("active");
+      demo.setAttribute("aria-hidden", "false");
+      escapePanel.style.display = "block";
+      enterFullscreen();
+      beepOnce();
+
+      timer = setInterval(tick, 1000);
+      // 隔幾秒彈「關唔到」假 dialog
+      setTimeout(spawnModal, 800);
+      modalTimer = setInterval(() => {
+        if (modalCount < maxModals) spawnModal();
+      }, 2800);
+
+      // 攔截返回（弱示範）
+      history.pushState(null, "", location.href);
+    }
+
+    function endDemo() {
+      clearInterval(timer);
+      clearInterval(modalTimer);
+      modals.innerHTML = "";
+      modalCount = 0;
+      exitFullscreen();
+      demo.classList.remove("active");
+      demo.setAttribute("aria-hidden", "true");
+      escapePanel.style.display = "none";
+      gate.style.display = "flex";
+      seconds = 60;
+      cdEl.textContent = "01:00";
+    }
+
+    document.getElementById("btnStart").addEventListener("click", startDemo);
+    document.getElementById("btnEnd").addEventListener("click", endDemo);
+
+    document.getElementById("btnCall").addEventListener("click", () => {
+      beepOnce();
+      spawnModal();
+      alert(
+        "【DEMO】真詐騙會顯示電話號碼叫你打。\n\n正確做法：唔好打、關瀏覽器、問識電腦嘅人。\n\n呢度只係示範。"
+      );
+    });
+
+    document.getElementById("btnIgnore").addEventListener("click", () => {
+      beepOnce();
+      spawnModal();
+    });
+
+    // Esc = 真正離開教學
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && demo.classList.contains("active")) {
+        e.preventDefault();
+        endDemo();
+      }
+    });
+
+    // 全螢幕被用戶退出時，唔自動再鎖
+    document.addEventListener("fullscreenchange", () => {
+      // keep demo visible even if FS exited
+    });
+  </script>
+</body>
+</html>
